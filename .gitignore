@@ -1,0 +1,10 @@
+masuk/
+siap/
+*.db
+*.jpg
+*.jpeg
+*.png
+*.heic
+__pycache__/
+.venv/
+.env
