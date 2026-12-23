@@ -1,4 +1,4 @@
-# AI Resit
+# AI Receipt
 
 Reads photos of receipts with a local AI model, checks the numbers, and saves the result to a database.
 
