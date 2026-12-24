@@ -24,6 +24,9 @@ def cari_sudut(gambar):
 
 def luruskan(fail, fail_baru):
     gambar = cv2.imread(fail)
+    lebar = gambar.shape[1]
+    if lebar > 1000:
+        gambar = cv2.resize(gambar, None, fx=1000 / lebar, fy=1000 / lebar, interpolation=cv2.INTER_AREA)
     sudut = cari_sudut(gambar)
     cv2.imwrite(fail_baru, pusing(gambar, sudut))
     return float(sudut)

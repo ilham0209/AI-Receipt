@@ -12,14 +12,18 @@ schema = {
     "required": ["jumlah", "tunai", "baki", "kad"],
 }
 
+# Semak sama ada resit ada menyebut bayaran kad.
+def ada_kad(teks):
+    return any(kata in teks.lower() for kata in ["kad", "card", "visa"])
+
 #Untuk baca teks resit dan ambil jumlah bayaran, tunai, baki dan bayaran kad. Kalau tiada, guna null.
 def baca_resit(teks):
     prompt = """Baca teks resit di bawah dan ambil nombor berikut:
     - jumlah: harga akhir yang perlu dibayar, contohnya Jumlah, Total, Grand Total atau Amount Due. Bukan Subtotal dan bukan duit yang pelanggan hulur.
     - tunai: duit tunai yang pelanggan hulur, contohnya Tunai atau Cash.
     - baki: duit yang dipulangkan, contohnya Baki atau Change.
-    - kad: amaun yang dibayar guna kad, contohnya Kad Debit, Kad Kredit, Visa atau Mastercard.
-    Jumlah dan kad boleh jadi nombor yang sama. Isi kedua-duanya.
+    - kad: amaun yang dibayar guna kad, contohnya Kad Debit, Credit Card atau Visa. Kalau bayar tunai, QR atau e-wallet, kad ialah null.
+    Jumlah mesti sentiasa diisi, walaupun nombornya sama dengan kad.
     Salin nombor seperti yang tertulis. Jangan kira sendiri. Kalau tiada, guna null.
 
     """ + teks
@@ -29,8 +33,10 @@ def baca_resit(teks):
         format=schema,
         options={"temperature": 0},
     )
-    return json.loads(jawapan["message"]["content"])
-
+    data = json.loads(jawapan["message"]["content"])
+    if not ada_kad(teks):
+        data["kad"] = None
+    return data
 
 #untuk baca gambar resit dan ambil jumlah bayaran, tunai, baki dan bayaran kad. Kalau tiada, guna null.
 def baca_gambar(fail):
@@ -58,3 +64,28 @@ def salin_teks(fail):
         options={"temperature": 0},
     )
     return jawapan["message"]["content"]
+
+# Tentukan jenis dokumen. Pulangkan True kalau resit sahaja.
+def ialah_resit(teks):
+    prompt = """Apakah jenis dokumen ini? Pilih satu:
+- resit: bukti pembelian barang atau servis daripada kedai
+- penyata gaji: ada gaji pokok, potongan atau gaji bersih
+- penyata bank: senarai transaksi akaun
+- surat: ditulis kepada seseorang
+- borang: ada ruang untuk diisi
+- lain-lain: tiada yang sepadan
+
+Dokumen:
+""" + teks
+    jenis = ["resit", "penyata gaji", "penyata bank", "surat", "borang", "lain-lain"]
+    jawapan = ollama.chat(
+        model="gemma3:4b",
+        messages=[{"role": "user", "content": prompt}],
+        format={
+            "type": "object",
+            "properties": {"jenis": {"type": "string", "enum": jenis}},
+            "required": ["jenis"],
+        },
+        options={"temperature": 0},
+    )
+    return json.loads(jawapan["message"]["content"])["jenis"] == "resit"
