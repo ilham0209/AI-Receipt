@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from lurus import luruskan
-from pembaca import baca_resit, salin_teks
+from pembaca import baca_resit, salin_teks, ialah_resit
 from simpan import simpan_resit
 
 
@@ -31,6 +31,12 @@ for fail in sorted(Path("masuk").iterdir()):
     luruskan(str(fail), fail_lurus)
 
     teks = salin_teks(fail_lurus)
+
+    if not ialah_resit(teks):
+        print(fail.name, "| DITOLAK, bukan resit")
+        Path(fail_lurus).unlink()
+        continue
+
     data = baca_resit(teks)
     status = semak(data, teks)
 
