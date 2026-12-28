@@ -4,6 +4,8 @@
 import json
 import ollama
 import re
+import cv2
+from potong import belah_dua
 
 nombor = {"type": ["number", "null"]}
 
@@ -132,3 +134,13 @@ Kalau tiada, guna null.
     if data["no_resit"] and re.fullmatch(r"[\d,]+\.\d{2}", data["no_resit"]):
         data["no_resit"] = None
     return data
+
+
+
+# Belah gambar kepada dua, baca setiap bahagian, kemudian cantumkan teksnya.
+def salin_resit(fail):
+    teks = []
+    for gambar in belah_dua(cv2.imread(fail)):
+        data_gambar = cv2.imencode(".jpg", gambar)[1].tobytes()
+        teks.append(salin_teks(data_gambar))
+    return "\n".join(teks)

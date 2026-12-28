@@ -5,6 +5,8 @@ from lurus import luruskan
 from pembaca import baca_resit, salin_teks, ialah_resit
 from simpan import simpan_resit
 from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
+import ollama
+from pembaca import baca_resit, ialah_resit, salin_resit
 
 # Tentukan sama ada bacaan AI boleh dipercayai.
 def semak(data, teks):
@@ -58,8 +60,11 @@ for fail in sorted(Path("masuk").iterdir()):
     # Luruskan dan baca tulisan.
     fail_lurus = "siap/" + fail.name
     luruskan(str(fail), fail_lurus)
-    teks = salin_teks(fail_lurus)
-
+    try:
+        teks = salin_resit(fail_lurus)
+    except ollama.ResponseError:
+        print(fail.name, "| AI gagal membaca, akan dicuba semula nanti")
+        continue
     # Tolak kalau bukan resit.
     if not ialah_resit(teks):
         print(fail.name, "| DITOLAK, bukan resit")
