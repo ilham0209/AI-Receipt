@@ -42,6 +42,8 @@ ujian = [
         Cash 1,300.00
         Change 50.00""",
             {"jumlah": 1250.0, "tunai": 1300.0, "baki": 50.0, "kad": None}),
+    ("WARUNG PAK CONTOH\nTarikh 23/12/2026\nNo Resit A0001\nNasi Lemak 8.00\nTeh Tarik 2.50",
+     {"jumlah": None, "tunai": None, "baki": None, "kad": None}),
     ]
 
 markah = 0
