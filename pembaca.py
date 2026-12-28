@@ -3,6 +3,7 @@
 
 import json
 import ollama
+import re
 
 nombor = {"type": ["number", "null"]}
 
@@ -89,3 +90,35 @@ Dokumen:
         options={"temperature": 0},
     )
     return json.loads(jawapan["message"]["content"])["jenis"] == "resit"
+
+# Ambil nama kedai, tarikh dan nombor resit.
+def baca_butiran(teks):
+    prompt = """Baca teks resit di bawah dan salin butiran ini tepat seperti tertulis:
+- kedai: nama kedai atau syarikat
+- tarikh: tarikh sahaja, tanpa masa
+- no_resit: nombor resit atau invois. Bukan nombor telefon, order, terminal atau kelulusan.
+Kalau tiada, guna null.
+
+""" + teks
+    tulisan = {"type": ["string", "null"]}
+    jawapan = ollama.chat(
+        model="gemma3:4b",
+        messages=[{"role": "user", "content": prompt}],
+        format={
+            "type": "object",
+            "properties": {"kedai": tulisan, "tarikh": tulisan, "no_resit": tulisan},
+            "required": ["kedai", "tarikh", "no_resit"],
+        },
+        options={"temperature": 0},
+    )
+    data = json.loads(jawapan["message"]["content"])
+
+    # Buang jawapan yang tiada dalam resit.
+    for medan in data:
+        if not data[medan] or data[medan] not in teks:
+            data[medan] = None
+
+    # Nombor resit tidak mungkin berbentuk harga.
+    if data["no_resit"] and re.fullmatch(r"[\d,]+\.\d{2}", data["no_resit"]):
+        data["no_resit"] = None
+    return data

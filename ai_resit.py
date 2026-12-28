@@ -1,11 +1,10 @@
 # PROGRAM UTAMA: proses semua gambar resit dalam folder "masuk".
 # Luruskan, baca guna AI, semak kiraan, kemudian simpan ke database.
 from pathlib import Path
-
 from lurus import luruskan
 from pembaca import baca_resit, salin_teks, ialah_resit
 from simpan import simpan_resit
-
+from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
 
 # Tentukan sama ada bacaan AI boleh dipercayai.
 def semak(data, teks):
@@ -14,9 +13,10 @@ def semak(data, teks):
     ada_kad = any(kata in teks.lower() for kata in ["kad", "card", "visa"])
 
     if jumlah is None:
-        return "SEMAK"
-    if ada_tunai and round(data["tunai"] - data["baki"], 2) == jumlah:
-        return "OK"
+        return "MUAT NAIK SEMULA"
+    if ada_tunai:
+        sepadan = round(data["tunai"] - data["baki"], 2) == jumlah
+        return "OK" if sepadan else "MUAT NAIK SEMULA"
     if ada_kad and data["kad"] == jumlah:
         return "OK"
     return "SEMAK"
@@ -24,23 +24,61 @@ def semak(data, teks):
 
 Path("siap").mkdir(exist_ok=True)
 
+# for fail in sorted(Path("masuk").iterdir()):
+#     if fail.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
+#         continue
+#     fail_lurus = "siap/" + fail.name
+#     luruskan(str(fail), fail_lurus)
+
+#     teks = salin_teks(fail_lurus)
+
+#     if not ialah_resit(teks):
+#         print(fail.name, "| DITOLAK, bukan resit")
+#         Path(fail_lurus).unlink()
+#         continue
+
+#     data = baca_resit(teks)
+#     status = semak(data, teks)
+
+#     if simpan_resit(teks, data, status):
+#         print(fail.name, "| disimpan |", status, "|", data)
+#     else:
+#         print(fail.name, "| sudah ada, tidak disimpan")
+
 for fail in sorted(Path("masuk").iterdir()):
     if fail.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
         continue
+
+    # Langkau kalau gambar ini pernah diproses.
+    cap = cap_jari(fail)
+    if pernah_diproses(cap):
+        print(fail.name, "| langkau, pernah diproses")
+        continue
+
+    # Luruskan dan baca tulisan.
     fail_lurus = "siap/" + fail.name
     luruskan(str(fail), fail_lurus)
-
     teks = salin_teks(fail_lurus)
 
+    # Tolak kalau bukan resit.
     if not ialah_resit(teks):
         print(fail.name, "| DITOLAK, bukan resit")
         Path(fail_lurus).unlink()
+        tanda_diproses(cap, "DITOLAK")
         continue
 
+    # Ambil nombor, semak dan simpan.
     data = baca_resit(teks)
     status = semak(data, teks)
+
+    if status == "MUAT NAIK SEMULA":
+        print(fail.name, "| Jumlah tidak dapat disahkan. Sila muat naik gambar yang lebih jelas.")
+        Path(fail_lurus).unlink()
+        tanda_diproses(cap, status)
+        continue
 
     if simpan_resit(teks, data, status):
         print(fail.name, "| disimpan |", status, "|", data)
     else:
         print(fail.name, "| sudah ada, tidak disimpan")
+    tanda_diproses(cap, status)
