@@ -1,4 +1,10 @@
-from rag.carian import cari
+import sys
+
+from rag.carian import cari, cari_item
+
+# Tambah "huraian" pada arahan untuk mengukur versi query rewriting
+fungsi_cari = cari_item if "huraian" in sys.argv else cari
+print("Versi:", fungsi_cari.__name__)
 
 # Set bangun: boleh dilihat dan digunakan untuk membaiki carian
 BANGUN = [
@@ -32,7 +38,7 @@ SIMPANAN = [
 # Pulangkan kedudukan petikan yang betul (1 = teratas) dan kod yang teratas
 def kedudukan(soalan, kod_betul):
     # k besar supaya semua petikan disusun
-    kod = [p["kod"] for _, p in cari(soalan, 2025, k=1000)]
+    kod = [p["kod"] for _, p in fungsi_cari(soalan, 2025, k=1000)]
     return kod.index(kod_betul) + 1, kod[0]
 
 

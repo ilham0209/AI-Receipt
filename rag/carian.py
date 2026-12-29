@@ -1,6 +1,6 @@
 from rag.bina_indeks import muat_indeks
+from rag.huraian import huraikan
 from rag.vektor import kehampiran, tukar_vektor
-
 
 # Cari k petikan yang maksudnya paling hampir dengan soalan
 def cari(soalan, tahun, k=3):
@@ -21,6 +21,10 @@ def cari(soalan, tahun, k=3):
     hasil.sort(key=lambda x: x[0], reverse=True)
     return hasil[:k]
 
+def cari_item(item, tahun, k=3):
+    # Nama asal dikekalkan, kerana huraian LLM boleh hilang maklumat
+    soalan = f"{item} ({huraikan(item)})"
+    return cari(soalan, tahun, k)
 
 # Cuba beberapa item resit
 if __name__ == "__main__":
