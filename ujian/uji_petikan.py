@@ -14,7 +14,7 @@ KES = [
     ("G7(i)", "RM10,000"),
     ("G8(ii)", "RM10,000"),
     ("G8(ii)", "6,000"),
-    # G8 ada dua had, kedua-duanya mesti dibawa
+    # G8 ada dua had
     ("G8(ii)", "G8 adalah terhad kepada RM10,000"),
 ]
 
