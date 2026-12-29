@@ -17,6 +17,12 @@ POLA_BERSAMBUNG = re.compile(r"(\b(atau|dan|hingga|untuk|ruang)|,)$")
 # Ambil kod di awal tajuk, contoh "G9(i)" daripada "G9(i) Pembelian atau"
 POLA_KOD = re.compile(r"^G\d+[a-z]?(\([ivx]+\))?")
 
+# Ayat had bersama, contoh "Jumlah potongan untuk G9 adalah terhad kepada RM2,500"
+POLA_HAD = re.compile(
+    r"Jumlah\s+potongan\s+untuk\s+(.{1,100}?)\s+adalah\s+terhad\s+kepada\s+(RM[\d,]+)",
+    re.DOTALL,
+)
+
 # Tahun panduan, disimpan dalam setiap petikan
 TAHUN_TAKSIRAN = 2025
 
@@ -82,6 +88,48 @@ def potong(halaman):
 
     return hasil
 
+# Cari semua ayat had bersama, pulangkan had bagi setiap kod induk
+def cari_had(semua):
+    hasil = {}
+    for p in semua:
+        for senarai_kod, jumlah in POLA_HAD.findall(p["teks"]):
+            # Cantumkan baris yang terputus menjadi satu baris
+            senarai_kod = " ".join(senarai_kod.split())
+            ayat = f"Jumlah potongan untuk {senarai_kod} adalah terhad kepada {jumlah}."
+            # Satu ayat boleh meliputi beberapa induk, contoh G6, G7 dan G8
+            for induk in re.findall(r"G\d+", senarai_kod):
+                # Satu induk boleh ada lebih daripada satu had, contoh G8
+                senarai = hasil.setdefault(induk, [])
+                if ayat not in senarai:
+                    senarai.append(ayat)
+    return hasil
+
+
+# Beri setiap petikan konteks daripada induknya: tajuk induk dan had bersama
+def tambah_konteks(semua):
+    had = cari_had(semua)
+    teks_ikut_kod = {p["kod"]: p["teks"] for p in semua}
+
+    for p in semua:
+        # "G9(i)" -> "G9"
+        induk = p["kod"].split("(")[0]
+        konteks = ""
+        # Anak mendapat tajuk induk
+        if induk != p["kod"]:
+            konteks += teks_ikut_kod.get(induk, "")
+        # Induk dan anak mendapat ayat had
+        for ayat in had.get(induk, []):
+            konteks += ayat + "\n"
+        p["konteks"] = konteks
+
+    return semua
+
+
+# Pintu masuk tunggal: PDF -> petikan yang siap digunakan
+def muat_petikan():
+    halaman = ambil_pelepasan(baca_halaman(FAIL_PDF))
+    return tambah_konteks(potong(halaman))
+
 
 # Papar semua calon supaya peraturan boleh disemak dengan mata
 # if __name__ == "__main__":
@@ -123,21 +171,38 @@ def potong(halaman):
 
 #     print("\nJumlah:", kiraan)
 
+# if __name__ == "__main__":
+#     semua = potong(ambil_pelepasan(baca_halaman(FAIL_PDF)))
+
+#     for p in semua:
+#         print(p["kod"], "| ms", p["muka_mula"], "-", p["muka_akhir"], "|", len(p["teks"]), "huruf")
+#     print("\nJumlah petikan:", len(semua))
+
+#     # Semak: adakah setiap petikan G9 membawa had RM2,500?
+#     print("\n===== HAD G9 =====")
+#     for p in semua:
+#         if p["kod"].startswith("G9"):
+#             print(p["kod"], "|", "RM2,500" in p["teks"])
+
+#     # Papar satu petikan penuh yang tajuknya di baris bawah kod
+#     print("\n===== PETIKAN G12 =====")
+#     for p in semua:
+#         if p["kod"] == "G12":
+#             print(p["teks"])
+
 if __name__ == "__main__":
-    semua = potong(ambil_pelepasan(baca_halaman(FAIL_PDF)))
+    semua = muat_petikan()
 
-    for p in semua:
-        print(p["kod"], "| ms", p["muka_mula"], "-", p["muka_akhir"], "|", len(p["teks"]), "huruf")
-    print("\nJumlah petikan:", len(semua))
+    # Papar had yang dijumpai
+    print("===== HAD BERSAMA =====")
+    for induk, ayat in cari_had(semua).items():
+        print(induk, "|", ayat)
 
-    # Semak: adakah setiap petikan G9 membawa had RM2,500?
-    print("\n===== HAD G9 =====")
+    # Papar dua contoh petikan untuk disemak
     for p in semua:
-        if p["kod"].startswith("G9"):
-            print(p["kod"], "|", "RM2,500" in p["teks"])
-
-    # Papar satu petikan penuh yang tajuknya di baris bawah kod
-    print("\n===== PETIKAN G12 =====")
-    for p in semua:
-        if p["kod"] == "G12":
+        if p["kod"] in ("G9(i)", "G8(ii)"):
+            print("\n=====", p["kod"], "=====")
+            print("[KONTEKS]")
+            print(p["konteks"])
+            print("[TEKS]")
             print(p["teks"])
