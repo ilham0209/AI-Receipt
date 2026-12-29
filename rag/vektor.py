@@ -6,7 +6,7 @@ MODEL_EMBEDDING = "bge-m3"
 
 # Tukar senarai teks kepada vektor: satu baris nombor bagi setiap teks
 def tukar_vektor(senarai_teks):
-    respons = ollama.embed(model=MODEL_EMBEDDING, input=senarai_teks)
+    respons = ollama.embed(model=MODEL_EMBEDDING, input=senarai_teks, truncate=False)
     return np.array(respons["embeddings"])
 
 
