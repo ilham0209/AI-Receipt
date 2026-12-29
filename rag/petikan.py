@@ -14,6 +14,15 @@ POLA_KOD_SAHAJA = re.compile(r"^G\d+[a-z]?(\([ivx]+\))?$")
 # Baris yang belum habis, contoh "G22(i) atau"
 POLA_BERSAMBUNG = re.compile(r"(\b(atau|dan|hingga|untuk|ruang)|,)$")
 
+# Ambil kod di awal tajuk, contoh "G9(i)" daripada "G9(i) Pembelian atau"
+POLA_KOD = re.compile(r"^G\d+[a-z]?(\([ivx]+\))?")
+
+# Tahun panduan, disimpan dalam setiap petikan
+TAHUN_TAKSIRAN = 2025
+
+# G23 hanya jumlah keseluruhan, jadi kita berhenti di situ
+KOD_TAMAT = "G23"
+
 
 # Tentukan sama ada satu baris ialah tajuk item, sebutan sahaja, atau bukan calon
 # def jenis_baris(baris):
@@ -33,6 +42,46 @@ def jenis_baris(baris, sebelum):
         return "TAJUK"
     return "SEBUTAN"
 
+# Potong teks: satu tajuk item menjadi satu petikan
+def potong(halaman):
+    hasil = []
+    semasa = None  # petikan yang sedang diisi
+
+    for h in halaman:
+        nombor = h["halaman_pdf"]
+        # Buang ruang di tepi dan baris kosong
+        semua_baris = [b.strip() for b in h["teks"].splitlines() if b.strip()]
+
+        for i, baris in enumerate(semua_baris):
+            # Langkau nombor muka surat di atas halaman
+            if i == 0 and baris == str(nombor):
+                continue
+
+            sebelum = semua_baris[i - 1] if i > 0 else ""
+            if jenis_baris(baris, sebelum) == "TAJUK":
+                kod = POLA_KOD.match(baris).group()
+                if kod == KOD_TAMAT:
+                    return hasil
+                # Tajuk baru: mulakan petikan baru
+                semasa = {
+                    "kod": kod,
+                    "tahun": TAHUN_TAKSIRAN,
+                    "muka_mula": nombor,
+                    "muka_akhir": nombor,
+                    "teks": "",
+                }
+                hasil.append(semasa)
+
+            # Teks sebelum G1 bukan pelepasan, jadi abaikan
+            if semasa is None:
+                continue
+
+            # Masukkan baris ini ke dalam petikan semasa
+            semasa["teks"] += baris + "\n"
+            semasa["muka_akhir"] = nombor
+
+    return hasil
+
 
 # Papar semua calon supaya peraturan boleh disemak dengan mata
 # if __name__ == "__main__":
@@ -50,26 +99,45 @@ def jenis_baris(baris, sebelum):
 
 #     print("\nJumlah:", kiraan)
 
+# if __name__ == "__main__":
+#     kiraan = {"TAJUK": 0, "SEBUTAN": 0}
+
+#     for h in ambil_pelepasan(baca_halaman(FAIL_PDF)):
+#         # Buang ruang di tepi dan baris kosong
+#         semua_baris = [b.strip() for b in h["teks"].splitlines() if b.strip()]
+
+#         for i, baris in enumerate(semua_baris):
+#             sebelum = semua_baris[i - 1] if i > 0 else ""
+#             jenis = jenis_baris(baris, sebelum)
+#             # Langkau baris biasa
+#             if jenis is None:
+#                 continue
+#             kiraan[jenis] += 1
+#             print(h["halaman_pdf"], "|", jenis, "|", baris[:70])
+
+#             # Untuk kod sahaja, papar baris atas dan bawah sebagai bukti
+#             if POLA_KOD_SAHAJA.match(baris):
+#                 selepas = semua_baris[i + 1] if i + 1 < len(semua_baris) else ""
+#                 print("      atas :", sebelum[:60])
+#                 print("      bawah:", selepas[:60])
+
+#     print("\nJumlah:", kiraan)
+
 if __name__ == "__main__":
-    kiraan = {"TAJUK": 0, "SEBUTAN": 0}
+    semua = potong(ambil_pelepasan(baca_halaman(FAIL_PDF)))
 
-    for h in ambil_pelepasan(baca_halaman(FAIL_PDF)):
-        # Buang ruang di tepi dan baris kosong
-        semua_baris = [b.strip() for b in h["teks"].splitlines() if b.strip()]
+    for p in semua:
+        print(p["kod"], "| ms", p["muka_mula"], "-", p["muka_akhir"], "|", len(p["teks"]), "huruf")
+    print("\nJumlah petikan:", len(semua))
 
-        for i, baris in enumerate(semua_baris):
-            sebelum = semua_baris[i - 1] if i > 0 else ""
-            jenis = jenis_baris(baris, sebelum)
-            # Langkau baris biasa
-            if jenis is None:
-                continue
-            kiraan[jenis] += 1
-            print(h["halaman_pdf"], "|", jenis, "|", baris[:70])
+    # Semak: adakah setiap petikan G9 membawa had RM2,500?
+    print("\n===== HAD G9 =====")
+    for p in semua:
+        if p["kod"].startswith("G9"):
+            print(p["kod"], "|", "RM2,500" in p["teks"])
 
-            # Untuk kod sahaja, papar baris atas dan bawah sebagai bukti
-            if POLA_KOD_SAHAJA.match(baris):
-                selepas = semua_baris[i + 1] if i + 1 < len(semua_baris) else ""
-                print("      atas :", sebelum[:60])
-                print("      bawah:", selepas[:60])
-
-    print("\nJumlah:", kiraan)
+    # Papar satu petikan penuh yang tajuknya di baris bawah kod
+    print("\n===== PETIKAN G12 =====")
+    for p in semua:
+        if p["kod"] == "G12":
+            print(p["teks"])
