@@ -8,3 +8,8 @@ siap/
 __pycache__/
 .venv/
 .env
+bin/
+obj/
+.vs/
+!web/**/wwwroot/**/*.png
+!docs/*.png

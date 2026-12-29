@@ -1,0 +1,43 @@
+@page "/senarai"
+@using AiResit.Web.Data
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> Factory
+
+<PageTitle>Senarai resit</PageTitle>
+
+<h1>Senarai resit</h1>
+
+@if (senarai.Count == 0)
+{
+    <p>Belum ada resit disimpan.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Kedai</th><th>Tarikh</th><th>No. resit</th><th class="text-end">Jumlah (RM)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var resit in senarai)
+            {
+                <tr>
+                    <td>@(resit.Kedai ?? "-")</td>
+                    <td>@(resit.Tarikh ?? "-")</td>
+                    <td>@(resit.NoResit ?? "-")</td>
+                    <td class="text-end">@resit.Jumlah.ToString("N2")</td>
+                    <td><span class="badge @(resit.Status == "OK" ? "text-bg-success" : "text-bg-warning")">@resit.Status</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Resit> senarai = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await Factory.CreateDbContextAsync();
+        senarai = await db.Resit.AsNoTracking().OrderByDescending(x => x.Id).ToListAsync();
+    }
+}

@@ -1,3 +1,6 @@
 ollama
 opencv-python
 numpy
+fastapi
+uvicorn
+python-multipart

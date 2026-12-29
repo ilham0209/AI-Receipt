@@ -1,29 +1,13 @@
 # PROGRAM UTAMA: proses semua gambar resit dalam folder "masuk".
 # Luruskan, baca guna AI, semak kiraan, kemudian simpan ke database.
 from pathlib import Path
+from semakan import semak
 
 import ollama
 
 from lurus import luruskan
 from pembaca import baca_butiran, baca_resit, ialah_resit, salin_resit
 from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
-
-
-# Tentukan sama ada bacaan AI boleh dipercayai.
-def semak(data, teks):
-    jumlah = data["jumlah"]
-    ada_tunai = data["tunai"] is not None and data["baki"] is not None
-    ada_kad = any(kata in teks.lower() for kata in ["kad", "card", "visa"])
-
-    if jumlah is None:
-        return "MUAT NAIK SEMULA"
-    if ada_tunai:
-        sepadan = round(data["tunai"] - data["baki"], 2) == jumlah
-        return "OK" if sepadan else "MUAT NAIK SEMULA"
-    if ada_kad and data["kad"] == jumlah:
-        return "OK"
-    return "SEMAK"
-
 
 Path("siap").mkdir(exist_ok=True)
 
