@@ -4,6 +4,8 @@
 import json
 import ollama
 import re
+import cv2
+from potong import belah_dua
 
 nombor = {"type": ["number", "null"]}
 
@@ -16,6 +18,10 @@ schema = {
 # Semak sama ada resit ada menyebut bayaran kad.
 def ada_kad(teks):
     return any(kata in teks.lower() for kata in ["kad", "card", "visa"])
+
+# Kumpul semua nombor berbentuk harga dalam teks, contohnya 8.00 atau 1,250.00.
+def nombor_dalam_teks(teks):
+    return [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*\.\d{2}", teks)]
 
 #Untuk baca teks resit dan ambil jumlah bayaran, tunai, baki dan bayaran kad. Kalau tiada, guna null.
 def baca_resit(teks):
@@ -37,6 +43,12 @@ def baca_resit(teks):
     data = json.loads(jawapan["message"]["content"])
     if not ada_kad(teks):
         data["kad"] = None
+
+    # Buang nombor yang tiada dalam resit.
+    senarai = nombor_dalam_teks(teks)
+    for medan in data:
+        if data[medan] not in senarai:
+            data[medan] = None
     return data
 
 #untuk baca gambar resit dan ambil jumlah bayaran, tunai, baki dan bayaran kad. Kalau tiada, guna null.
@@ -122,3 +134,13 @@ Kalau tiada, guna null.
     if data["no_resit"] and re.fullmatch(r"[\d,]+\.\d{2}", data["no_resit"]):
         data["no_resit"] = None
     return data
+
+
+
+# Belah gambar kepada dua, baca setiap bahagian, kemudian cantumkan teksnya.
+def salin_resit(fail):
+    teks = []
+    for gambar in belah_dua(cv2.imread(fail)):
+        data_gambar = cv2.imencode(".jpg", gambar)[1].tobytes()
+        teks.append(salin_teks(data_gambar))
+    return "\n".join(teks)
