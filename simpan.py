@@ -9,15 +9,21 @@ def simpan_resit(teks, data, status):
     db = sqlite3.connect("resit.db")
     db.execute("""CREATE TABLE IF NOT EXISTS Resit (
         Id INTEGER PRIMARY KEY,
+        Kedai TEXT,
+        Tarikh TEXT,
+        NoResit TEXT,
         Jumlah REAL,
         Tunai REAL,
         Baki REAL,
         Kad REAL,
         Status TEXT,
-        TeksAsal TEXT UNIQUE)""")
+        TeksAsal TEXT UNIQUE,
+        UNIQUE (NoResit, Tarikh, Jumlah))""")
     hasil = db.execute(
-        "INSERT OR IGNORE INTO Resit (Jumlah, Tunai, Baki, Kad, Status, TeksAsal) VALUES (?, ?, ?, ?, ?, ?)",
-        (data["jumlah"], data["tunai"], data["baki"], data["kad"], status, teks),
+        """INSERT OR IGNORE INTO Resit
+        (Kedai, Tarikh, NoResit, Jumlah, Tunai, Baki, Kad, Status, TeksAsal)
+        VALUES (:kedai, :tarikh, :no_resit, :jumlah, :tunai, :baki, :kad, :status, :teks)""",
+        {**data, "status": status, "teks": teks},
     )
     db.commit()
     db.close()

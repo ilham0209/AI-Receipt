@@ -1,12 +1,13 @@
 # PROGRAM UTAMA: proses semua gambar resit dalam folder "masuk".
 # Luruskan, baca guna AI, semak kiraan, kemudian simpan ke database.
 from pathlib import Path
-from lurus import luruskan
-from pembaca import baca_resit, salin_teks, ialah_resit
-from simpan import simpan_resit
-from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
+
 import ollama
-from pembaca import baca_resit, ialah_resit, salin_resit
+
+from lurus import luruskan
+from pembaca import baca_butiran, baca_resit, ialah_resit, salin_resit
+from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
+
 
 # Tentukan sama ada bacaan AI boleh dipercayai.
 def semak(data, teks):
@@ -65,6 +66,7 @@ for fail in sorted(Path("masuk").iterdir()):
     except ollama.ResponseError:
         print(fail.name, "| AI gagal membaca, akan dicuba semula nanti")
         continue
+
     # Tolak kalau bukan resit.
     if not ialah_resit(teks):
         print(fail.name, "| DITOLAK, bukan resit")
@@ -72,15 +74,19 @@ for fail in sorted(Path("masuk").iterdir()):
         tanda_diproses(cap, "DITOLAK")
         continue
 
-    # Ambil nombor, semak dan simpan.
+    # Ambil nombor dan semak.
     data = baca_resit(teks)
     status = semak(data, teks)
 
+    # Minta gambar baru kalau jumlah tidak dapat disahkan.
     if status == "MUAT NAIK SEMULA":
         print(fail.name, "| Jumlah tidak dapat disahkan. Sila muat naik gambar yang lebih jelas.")
         Path(fail_lurus).unlink()
         tanda_diproses(cap, status)
         continue
+
+    # Tambah nama kedai, tarikh dan nombor resit, kemudian simpan.
+    data.update(baca_butiran(teks))
 
     if simpan_resit(teks, data, status):
         print(fail.name, "| disimpan |", status, "|", data)
