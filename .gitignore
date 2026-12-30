@@ -13,3 +13,5 @@ obj/
 .vs/
 !web/**/wwwroot/**/*.png
 !docs/*.png
+rag/dokumen/*.pdf
+rag/indeks/
