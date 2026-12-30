@@ -1,4 +1,13 @@
+# BARU: sys diperlukan untuk membaca arahan, seperti args dalam Main
+import sys
+
+# BARU: import kedua-dua versi
+from rag.cukai import semak_cukai
 from rag.jawab import jawab
+
+# BARU: pilih fungsi yang hendak diuji. Tanpa "lama", guna versi baru
+fungsi_jawab = jawab if "lama" in sys.argv else semak_cukai
+print("Versi:", fungsi_jawab.__name__)
 
 # (item resit, keputusan yang betul, kod yang betul)
 KES = [
@@ -32,7 +41,8 @@ def nilai(j, keputusan, kod):
 
 kiraan = {"BETUL": 0, "SELAMAT": 0, "SALAH": 0}
 for item, keputusan, kod in KES:
-    j = jawab(item, 2025)
+    # BARU: panggil fungsi yang dipilih di atas
+    j = fungsi_jawab(item, 2025)
     n = nilai(j, keputusan, kod)
     kiraan[n] += 1
     print(f"{n:<7} | {item:<26} | {j['keputusan']:<15} | {j['kod']:<8} | {j['masalah']}")
