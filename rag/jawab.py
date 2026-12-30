@@ -1,9 +1,8 @@
 import json
-
 import ollama
-
 from rag.carian import cari_item
 from rag.huraian import MODEL_LLM
+from rag.pengesah import sahkan
 
 PROMPT = """Tentukan sama ada satu item resit mungkin layak pelepasan cukai.
 Guna PETIKAN di bawah sahaja. Jangan guna pengetahuan lain.
@@ -57,8 +56,14 @@ def jawab(item, tahun):
     # R: retrieval
     hasil = cari_item(item, tahun)
     if not hasil:
-        return {"keputusan": "TIADA_PANDUAN", "kod": "TIADA", "bukti": "", "sebab": ""}
-
+        return {
+            "keputusan": "TIADA_PANDUAN",
+            "kod": "TIADA",
+            "bukti": "",
+            "sebab": "tiada petikan yang dijumpai",
+            "rujukan": "",
+            "masalah": "",
+        }
     # A: augmented
     prompt = PROMPT.format(petikan=susun_petikan(hasil), item=item)
 
@@ -70,8 +75,7 @@ def jawab(item, tahun):
         # num_ctx besar supaya tiga petikan panjang tidak terpotong
         options={"temperature": 0, "num_ctx": 8192},
     )
-    return json.loads(respons["message"]["content"])
-
+    return sahkan(json.loads(respons["message"]["content"]), hasil)
 
 # Lihat jawapan mentah LLM, belum disemak oleh kod
 if __name__ == "__main__":
@@ -90,3 +94,5 @@ if __name__ == "__main__":
         print("keputusan:", j["keputusan"], "| kod:", j["kod"])
         print("bukti    :", j["bukti"])
         print("sebab    :", j["sebab"])
+        print("rujukan  :", j["rujukan"])
+        print("masalah  :", j["masalah"])
