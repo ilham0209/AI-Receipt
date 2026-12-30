@@ -25,8 +25,8 @@ def bina_rujukan(p):
 
 
 # RAG penuh: huraikan, cari petikan, LLM pilih kategori, kod bina jawapan
-def semak_cukai(item, tahun):
-    # soalan = f"{item} ({huraikan(item)})"
+def semak_cukai(item, tahun, kedai=""):
+        # soalan = f"{item} ({huraikan(item)})"
 
     # # R: retrieval
     # hasil = cari(soalan, tahun)
@@ -50,7 +50,7 @@ def semak_cukai(item, tahun):
         )
 
     # R: retrieval
-    soalan = f"{item} ({huraikan(item)})"
+    soalan = f"{item} ({huraikan(item, kedai)})"
     hasil = cari(soalan, tahun)
 
     # A dan G: petikan menjadi pilihan dalam prompt, LLM pilih satu

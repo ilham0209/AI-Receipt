@@ -21,7 +21,10 @@ Jenis:"""
 
 
 # Minta LLM tukar nama item resit kepada jenis umum
-def huraikan(item):
+def huraikan(item, kedai=""):
+    # Nama kedai memberi konteks, contoh "FRAME" di kedai cermin mata
+    if kedai:
+        item = f"{item} (dibeli di {kedai})"
     respons = ollama.chat(
         model=MODEL_LLM,
         messages=[{"role": "user", "content": PROMPT.format(item=item)}],

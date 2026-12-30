@@ -2,12 +2,19 @@ from rag.bina_indeks import muat_indeks
 from rag.huraian import huraikan
 from rag.vektor import kehampiran, tukar_vektor
 
+# G7 ialah induk jika wujud kod seperti "G7(i)"
+def ada_anak(kod, semua):
+    return any(p["kod"].startswith(kod + "(") for p in semua)
+
 # Cari k petikan yang maksudnya paling hampir dengan soalan
 def cari(soalan, tahun, k=3):
     semua, vektor = muat_indeks()
 
-    # Tapis tahun dahulu: panduan 2025 hanya untuk resit 2025
-    calon = [i for i, p in enumerate(semua) if p["tahun"] == tahun]
+    # Langkau tajuk induk seperti G7, kerana isinya hanya tajuk
+    calon = [
+        i for i, p in enumerate(semua)
+        if p["tahun"] == tahun and not ada_anak(p["kod"], semua)
+    ]
     if not calon:
         return []
 
