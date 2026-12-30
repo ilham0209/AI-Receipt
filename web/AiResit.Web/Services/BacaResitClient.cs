@@ -9,14 +9,21 @@ public class BacaResitClient(HttpClient http)
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
-    public async Task<HasilResit> BacaAsync(Stream gambar, string namaFail)
+    public Task<HasilResit> BacaAsync(Stream gambar, string namaFail) =>
+        HantarAsync<HasilResit>("baca", gambar, namaFail);
+
+    public Task<HasilCukai> SemakCukaiAsync(Stream gambar, string namaFail) =>
+        HantarAsync<HasilCukai>("cukai", gambar, namaFail);
+
+    // Kedua-dua endpoint menerima gambar, jadi cara menghantarnya dikongsi
+    private async Task<T> HantarAsync<T>(string alamat, Stream gambar, string namaFail)
     {
         using var kandungan = new MultipartFormDataContent
         {
             { new StreamContent(gambar), "gambar", namaFail }
         };
 
-        using var respons = await http.PostAsync("baca", kandungan);
+        using var respons = await http.PostAsync(alamat, kandungan);
 
         if (!respons.IsSuccessStatusCode)
         {
@@ -24,7 +31,7 @@ public class BacaResitClient(HttpClient http)
             throw new InvalidOperationException(ralat?.Detail ?? "Servis AI gagal memproses gambar.");
         }
 
-        return (await respons.Content.ReadFromJsonAsync<HasilResit>(Options))!;
+        return (await respons.Content.ReadFromJsonAsync<T>(Options))!;
     }
 
     private record RalatServis(string? Detail);

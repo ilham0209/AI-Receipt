@@ -9,6 +9,10 @@ public record KeputusanResit(HasilResit Hasil, bool SudahAda);
 
 public class ResitService(IDbContextFactory<AppDbContext> factory, BacaResitClient client)
 {
+    // Tidak menyentuh database, hanya meneruskan gambar kepada servis AI
+    public Task<HasilCukai> SemakCukaiAsync(byte[] gambar, string namaFail) =>
+        client.SemakCukaiAsync(new MemoryStream(gambar), namaFail);
+
     public async Task<KeputusanResit> ProsesAsync(byte[] gambar, string namaFail)
     {
         var capJari = Convert.ToHexString(SHA256.HashData(gambar));
