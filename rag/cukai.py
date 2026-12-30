@@ -1,6 +1,8 @@
+from rag.bina_indeks import muat_indeks
 from rag.carian import cari
 from rag.huraian import huraikan
 from rag.kategori import KATEGORI_BIASA, pilih_kategori
+from rag.pengecualian import cari_pengecualian
 
 
 # Bina jawapan supaya semua medan sentiasa ada
@@ -24,12 +26,32 @@ def bina_rujukan(p):
 
 # RAG penuh: huraikan, cari petikan, LLM pilih kategori, kod bina jawapan
 def semak_cukai(item, tahun):
-    soalan = f"{item} ({huraikan(item)})"
+    # soalan = f"{item} ({huraikan(item)})"
+
+    # # R: retrieval
+    # hasil = cari(soalan, tahun)
+    # if not hasil:
+    #     return bina_jawapan("TIADA_PANDUAN")
+        # Tiada panduan bagi tahun ini: berhenti sebelum memanggil LLM
+    semua = [p for p in muat_indeks()[0] if p["tahun"] == tahun]
+    if not semua:
+        return bina_jawapan("TIADA_PANDUAN")
+
+    # Pengecualian yang jelas diputuskan oleh kod, tanpa LLM
+    jumpa = cari_pengecualian(item, semua)
+    if jumpa:
+        frasa, petikan = jumpa
+        return bina_jawapan(
+            "DIKECUALIKAN",
+            kod=petikan["kod"],
+            bukti=" ".join(petikan["teks"].split()),
+            sebab=f"Panduan menyatakan tidak termasuk {frasa}",
+            rujukan=bina_rujukan(petikan),
+        )
 
     # R: retrieval
+    soalan = f"{item} ({huraikan(item)})"
     hasil = cari(soalan, tahun)
-    if not hasil:
-        return bina_jawapan("TIADA_PANDUAN")
 
     # A dan G: petikan menjadi pilihan dalam prompt, LLM pilih satu
     kategori = pilih_kategori(soalan, hasil)

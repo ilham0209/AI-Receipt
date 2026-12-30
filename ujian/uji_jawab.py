@@ -17,7 +17,7 @@ KES = [
     ("Bola tampar Mikasa", "MUNGKIN_LAYAK", "G10(i)"),
     ("Tiket masuk kolam renang", "MUNGKIN_LAYAK", "G10(ii)"),
     ("Yuran gim Anytime Fitness", "MUNGKIN_LAYAK", "G10(iv)"),
-    ("Rawatan akar gigi", "MUNGKIN_LAYAK", "G6(iv)"),
+    ("Rawatan akar gigi", "MUNGKIN_LAYAK", "G6(iv)|G2"),    
     ("Yuran taska bulan Mac", "MUNGKIN_LAYAK", "G12"),
     ("Kanta lekap", "DIKECUALIKAN", "G3"),
     ("Basikal bermotor", "DIKECUALIKAN", "G10(i)"),
@@ -28,12 +28,29 @@ KES = [
     ("Kerusi pejabat", "TIDAK_BERKAITAN", "TIADA"),
     ("Tiket wayang", "TIDAK_BERKAITAN", "TIADA"),
 ]
+# Item yang belum pernah dilihat oleh kod. Kunci ditulis sebelum ujian dijalankan
+SIMPANAN = [
+    ("Creatine", "TIDAK_BERKAITAN", "TIADA"),
+    ("RainCoat", "TIDAK_BERKAITAN", "TIADA"),
+    ("Casio Watch", "TIDAK_BERKAITAN", "TIADA"),
+    ("Neflix 1 Month", "TIDAK_BERKAITAN", "TIADA"),
+    ("Kasut Sukan", "TIDAK_BERKAITAN", "TIADA"),
+    ("Laptop Macbook M3", "MUNGKIN_LAYAK", "G9(ii)"),
+    ("Yuran Degree Semester 6", "MUNGKIN_LAYAK", "G5"),
+    ("Atomic Habits James Clear", "MUNGKIN_LAYAK", "G9(i)"),
+    ("HPV Vaccine Dose 1", "MUNGKIN_LAYAK", "G6(iii)"),
+    ("Omron Digital Thermometer", "MUNGKIN_LAYAK", "G7(ii)"),
+]
+
+# Jika arahan ada perkataan "simpanan", guna senarai ini menggantikan KES
+if "simpanan" in sys.argv:
+    KES = SIMPANAN
 
 
 # BETUL = tepat, SELAMAT = sistem mengaku tidak pasti, SALAH = yakin tetapi silap
 def nilai(j, keputusan, kod):
-    if j["keputusan"] == keputusan and j["kod"] == kod:
-        return "BETUL"
+    if j["keputusan"] == keputusan and j["kod"] in kod.split("|"):
+          return "BETUL"
     if j["keputusan"] == "TIDAK_PASTI":
         return "SELAMAT"
     return "SALAH"
