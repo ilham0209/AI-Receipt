@@ -1,8 +1,7 @@
-from rag.bina_indeks import muat_indeks
-from rag.carian import cari
 from rag.huraian import huraikan
 from rag.kategori import KATEGORI_BIASA, pilih_kategori
 from rag.pengecualian import cari_pengecualian
+from rag.qdrant_indeks import ambil_semua, cari_qdrant
 
 
 # Bina jawapan supaya semua medan sentiasa ada
@@ -25,15 +24,15 @@ def bina_rujukan(p):
 
 
 # RAG penuh: huraikan, cari petikan, LLM pilih kategori, kod bina jawapan
-def semak_cukai(item, tahun):
-    # soalan = f"{item} ({huraikan(item)})"
+def semak_cukai(item, tahun, kedai=""):
+        # soalan = f"{item} ({huraikan(item)})"
 
     # # R: retrieval
     # hasil = cari(soalan, tahun)
     # if not hasil:
     #     return bina_jawapan("TIADA_PANDUAN")
         # Tiada panduan bagi tahun ini: berhenti sebelum memanggil LLM
-    semua = [p for p in muat_indeks()[0] if p["tahun"] == tahun]
+    semua = ambil_semua(tahun)
     if not semua:
         return bina_jawapan("TIADA_PANDUAN")
 
@@ -50,8 +49,8 @@ def semak_cukai(item, tahun):
         )
 
     # R: retrieval
-    soalan = f"{item} ({huraikan(item)})"
-    hasil = cari(soalan, tahun)
+    soalan = f"{item} ({huraikan(item, kedai)})"
+    hasil = cari_qdrant(soalan, tahun)
 
     # A dan G: petikan menjadi pilihan dalam prompt, LLM pilih satu
     kategori = pilih_kategori(soalan, hasil)

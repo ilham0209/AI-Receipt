@@ -7,7 +7,7 @@
 <h1>Muat naik resit</h1>
 <p>Pilih gambar resit. AI akan membaca jumlah, tarikh dan nombor resit.</p>
 
-<InputFile OnChange="ProsesAsync" accept="image/jpeg,image/png" disabled="@sedangProses" class="form-control mb-3" />
+<InputFile OnChange="ProsesAsync" accept="image/jpeg,image/png" disabled="@sedangKerja" class="form-control mb-3" />
 
 @if (sedangProses)
 {
@@ -39,6 +39,64 @@
                 <tr><th>Jumlah</th><td>RM @(hasil.Jumlah?.ToString("N2"))</td></tr>
             </tbody>
         </table>
+
+        <button class="btn btn-primary mb-3" @onclick="SemakCukaiAsync" disabled="@sedangKerja">
+            Semak pelepasan cukai
+        </button>
+    }
+}
+
+@if (sedangSemak)
+{
+    <div class="alert alert-info">AI sedang menyemak setiap barang dengan panduan LHDN.</div>
+}
+
+@if (cukai is not null)
+{
+    <h2>Pelepasan cukai</h2>
+
+    @if (cukai.Masalah != "")
+    {
+        <div class="alert alert-warning">Tidak dapat disemak: @cukai.Masalah.</div>
+    }
+    else if (cukai.Item.Count == 0)
+    {
+        <div class="alert alert-warning">Tiada barang dapat dibaca daripada resit ini.</div>
+    }
+    else if (cukai.Item.All(x => x.Keputusan == "TIADA_PANDUAN"))
+    {
+        <div class="alert alert-info">Panduan LHDN bagi tahun @cukai.Tahun belum dimuatkan.</div>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr><th>Barang</th><th>Keputusan</th><th>Rujukan</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var x in cukai.Item)
+                {
+                    <tr>
+                        <td>@x.Item</td>
+                        <td><span class="badge @KelasCukai(x.Keputusan)">@MesejCukai(x.Keputusan)</span></td>
+                        <td>
+                            @if (x.Rujukan != "")
+                            {
+                                <details>
+                                    <summary>@x.Rujukan</summary>
+                                    <small>@x.Bukti</small>
+                                </details>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="text-muted">Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut.</p>
     }
 }
 
@@ -46,14 +104,23 @@
     private const long SaizMaksimum = 10 * 1024 * 1024;
 
     private bool sedangProses;
+    private bool sedangSemak;
     private bool sudahAda;
     private string? ralat;
     private HasilResit? hasil;
+    private HasilCukai? cukai;
+
+    // Gambar disimpan dalam memori supaya butang cukai boleh menghantarnya semula
+    private byte[] gambar = [];
+    private string namaFail = "";
+
+    private bool sedangKerja => sedangProses || sedangSemak;
 
     private async Task ProsesAsync(InputFileChangeEventArgs e)
     {
         ralat = null;
         hasil = null;
+        cukai = null;
         sudahAda = false;
 
         if (e.File.Size > SaizMaksimum)
@@ -63,16 +130,38 @@
         }
 
         sedangProses = true;
-        try
+        await CubaAsync(async () =>
         {
             using var memori = new MemoryStream();
             await using (var sumber = e.File.OpenReadStream(SaizMaksimum))
             {
                 await sumber.CopyToAsync(memori);
             }
-            var keputusan = await Service.ProsesAsync(memori.ToArray(), e.File.Name);
+            gambar = memori.ToArray();
+            namaFail = e.File.Name;
+
+            var keputusan = await Service.ProsesAsync(gambar, namaFail);
             hasil = keputusan.Hasil;
             sudahAda = keputusan.SudahAda;
+        });
+        sedangProses = false;
+    }
+
+    private async Task SemakCukaiAsync()
+    {
+        ralat = null;
+        cukai = null;
+        sedangSemak = true;
+        await CubaAsync(async () => cukai = await Service.SemakCukaiAsync(gambar, namaFail));
+        sedangSemak = false;
+    }
+
+    // Jalankan kerja yang memanggil servis AI, dan tukar ralat kepada mesej
+    private async Task CubaAsync(Func<Task> kerja)
+    {
+        try
+        {
+            await kerja();
         }
         catch (HttpRequestException)
         {
@@ -85,10 +174,6 @@
         catch (InvalidOperationException ex)
         {
             ralat = ex.Message;
-        }
-        finally
-        {
-            sedangProses = false;
         }
     }
 
@@ -106,5 +191,22 @@
         "OK" => "alert-success",
         "DITOLAK" => "alert-danger",
         _ => "alert-warning"
+    };
+
+    private static string MesejCukai(string keputusan) => keputusan switch
+    {
+        "MUNGKIN_LAYAK" => "Mungkin layak",
+        "DIKECUALIKAN" => "Dikecualikan",
+        "TIDAK_BERKAITAN" => "Tidak berkaitan",
+        "TIDAK_PASTI" => "Tidak pasti",
+        _ => keputusan
+    };
+
+    private static string KelasCukai(string keputusan) => keputusan switch
+    {
+        "MUNGKIN_LAYAK" => "text-bg-success",
+        "DIKECUALIKAN" => "text-bg-danger",
+        "TIDAK_PASTI" => "text-bg-warning",
+        _ => "text-bg-secondary"
     };
 }
