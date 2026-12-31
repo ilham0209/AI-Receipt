@@ -1,6 +1,7 @@
 # AI baca resit (teks atau gambar) dan pulangkan jumlah, tunai, baki, kad.
 # Fail ini tidak dijalankan sendiri. Fail lain yang panggil.
 
+from difflib import SequenceMatcher
 import json
 import ollama
 import re
@@ -102,6 +103,16 @@ Dokumen:
     )
     return json.loads(jawapan["message"]["content"])["jenis"] == "resit"
 
+# LLM kadang-kadang tersilap mengeja nama kedai. Cari baris resit yang paling serupa,
+# dan pulangkan baris asal itu. None jika tiada yang cukup serupa, supaya nama rekaan tetap ditolak.
+def cari_baris_serupa(nama, teks, had=0.75):
+    def skor(baris):
+        return SequenceMatcher(None, nama.lower(), baris.lower()).ratio()
+
+    semua = [baris.strip() for baris in teks.splitlines() if baris.strip()]
+    terbaik = max(semua, key=skor, default="")
+    return terbaik if skor(terbaik) >= had else None
+
 # Ambil nama kedai, tarikh dan nombor resit.
 def baca_butiran(teks):
     prompt = """Baca teks resit di bawah dan salin butiran ini tepat seperti tertulis:
@@ -124,6 +135,10 @@ Kalau tiada, guna null.
     )
     data = json.loads(jawapan["message"]["content"])
 
+    # Betulkan ejaan nama kedai sahaja. Tarikh dan nombor mesti sepadan dengan tepat.
+    if data["kedai"] and data["kedai"] not in teks:
+        data["kedai"] = cari_baris_serupa(data["kedai"], teks)
+
     # Buang jawapan yang tiada dalam resit.
     for medan in data:
         if not data[medan] or data[medan] not in teks:
@@ -133,8 +148,6 @@ Kalau tiada, guna null.
     if data["no_resit"] and re.fullmatch(r"[\d,]+\.\d{2}", data["no_resit"]):
         data["no_resit"] = None
     return data
-
-
 
 # Belah gambar kepada dua, baca setiap bahagian, kemudian cantumkan teksnya.
 def salin_resit(fail):
