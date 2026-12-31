@@ -1,0 +1,301 @@
+/* Satu lajur di telefon. Dua lajur, resit di sebelah bukti, mulai 1024px */
+.kerja {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.sisi, .hasil {
+    min-width: 0;
+}
+
+.sisi p {
+    max-width: 38rem;
+}
+
+.gambar {
+    display: block;
+    width: 100%;
+    height: 7.5rem;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--garis);
+}
+
+.gambar-besar {
+    height: auto;
+}
+
+/* InputFile ialah komponen lain, jadi ::deep diperlukan. Input asal disembunyikan tetapi masih boleh difokus */
+.muat-naik {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 14rem;
+    padding: 1.5rem;
+    background: var(--kertas);
+    border: 1px dashed var(--tinta);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .muat-naik ::deep input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .muat-naik:focus-within {
+        outline: 3px solid var(--tinta);
+        outline-offset: 2px;
+    }
+
+.muat-naik-butang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    font-weight: 600;
+    color: var(--kertas);
+    background: var(--tinta);
+    border-radius: 4px;
+}
+
+.muat-naik-kecil {
+    display: inline-flex;
+    min-height: 0;
+    margin-top: 0.75rem;
+    padding: 0;
+    vertical-align: middle;
+    border: 1px solid var(--tinta);
+}
+
+    .muat-naik-kecil .muat-naik-butang {
+        color: var(--tinta);
+        background: none;
+    }
+
+.muat-naik-tutup {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.nota {
+    color: var(--kaitan);
+}
+
+.makluman {
+    padding: 1rem 0;
+    border-block: 1px solid var(--garis);
+}
+
+.btn-teks {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    font-weight: 600;
+    color: var(--tinta);
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Butiran resit: kedai di kiri, jumlah di kanan */
+.butiran {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+}
+
+    .butiran h1, .butiran p {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .butiran .nota {
+        grid-column: 1 / -1;
+        font-variant-numeric: tabular-nums;
+    }
+
+.jumlah {
+    font-size: 1.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.hanya-kecil {
+    margin: 0.75rem 1.5rem 0 0;
+    vertical-align: middle;
+}
+
+.hasil h2 {
+    margin: 2rem 0 0.75rem;
+}
+
+.barang {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--garis);
+}
+
+    .barang li {
+        padding: 0.875rem 0;
+        border-top: 1px solid var(--garis);
+    }
+
+.baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+.nama-barang {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.keputusan {
+    flex: none;
+    font-weight: 700;
+}
+
+.k-layak {
+    color: var(--layak);
+}
+
+.k-kecuali {
+    color: var(--kecuali);
+}
+
+.k-pasti {
+    color: var(--pasti);
+}
+
+.k-kaitan {
+    font-weight: 400;
+    color: var(--kaitan);
+}
+
+/* Petikan panduan: sehelai kertas di atas meja, dengan nombor muka surat sebagai penanda */
+.petikan {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    margin: 0.75rem 0 0.25rem;
+    background: var(--kertas);
+    border: 1px solid var(--garis);
+}
+
+.muka {
+    padding: 1rem 0.5rem 1rem 1rem;
+    border-right: 1px solid var(--garis);
+}
+
+.muka-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--kaitan);
+}
+
+.muka-nombor {
+    display: block;
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.petikan-isi {
+    padding: 1rem 1.25rem;
+}
+
+blockquote {
+    max-width: 68ch;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ringkas {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+}
+
+figcaption {
+    font-size: 0.875rem;
+    color: var(--kaitan);
+}
+
+@media (max-width: 575.98px) {
+    .petikan {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .muka {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem 0.5rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    .muka-nombor {
+        font-size: 2.25rem;
+    }
+
+    .petikan-isi {
+        padding: 0.75rem 1rem;
+    }
+
+    .butiran h1, .jumlah {
+        font-size: 1.375rem;
+    }
+
+    .baris {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 1023.98px) {
+    .gambar:not(.gambar-besar) {
+        height: 16rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .kerja-dua {
+        grid-template-columns: 5fr 7fr;
+        gap: 3rem;
+    }
+
+    .kerja-dua .sisi {
+        position: sticky;
+        top: 1.5rem;
+        align-self: start;
+    }
+
+    .gambar, .gambar-besar {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: calc(100vh - 9rem);
+    }
+
+    .hanya-kecil {
+        display: none;
+    }
+}

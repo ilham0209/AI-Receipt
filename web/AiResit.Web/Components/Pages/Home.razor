@@ -1,107 +1,156 @@
-﻿@page "/"
+@page "/"
 @rendermode InteractiveServer
+@using System.Text.RegularExpressions
 @using AiResit.Web.Services
 @inject ReceiptService Service
 <PageTitle>AI Resit</PageTitle>
 
-<h1>Muat naik resit</h1>
-<p>Pilih gambar resit. AI akan membaca jumlah, tarikh dan nombor resit.</p>
+<div class="kerja @(adaResit ? "kerja-dua" : "")">
 
-<InputFile OnChange="ProsesAsync" accept="image/jpeg,image/png" disabled="@sedangKerja" class="form-control mb-3" />
+    @* Kiri: gambar resit. InputFile mesti kekal di tempat yang sama, kerana Blazor membaca fail daripadanya *@
+    <section class="sisi" aria-label="Gambar resit">
+        @if (!adaResit)
+        {
+            <h1>Semak resit</h1>
+            <p>Muat naik gambar resit untuk melihat barang yang mungkin boleh dituntut, bersama petikan daripada panduan LHDN.</p>
+        }
 
-@if (sedangProses)
-{
-    <div class="alert alert-info">AI sedang membaca resit. Ini mungkin mengambil masa satu hingga dua minit.</div>
-}
+        @if (pratonton is not null)
+        {
+            <img class="gambar @(gambarBesar ? "gambar-besar" : "")" src="@pratonton" alt="Resit yang dimuat naik" />
+            <button type="button" class="btn-teks hanya-kecil" aria-expanded="@(gambarBesar ? "true" : "false")"
+                    @onclick="() => gambarBesar = !gambarBesar">
+                @(gambarBesar ? "Kecilkan gambar" : "Besarkan gambar")
+            </button>
+        }
 
-@if (ralat is not null)
-{
-    <div class="alert alert-danger">@ralat</div>
-}
+        <label class="muat-naik @(adaResit ? "muat-naik-kecil" : "") @(sedangKerja ? "muat-naik-tutup" : "")">
+            <InputFile OnChange="ProsesAsync" accept="image/jpeg,image/png" disabled="@sedangKerja" />
+            <span class="muat-naik-butang">@(adaResit ? "Pilih resit lain" : "Pilih gambar resit")</span>
+            @if (!adaResit)
+            {
+                <span class="nota">JPG atau PNG, tidak melebihi 10 MB</span>
+            }
+        </label>
+    </section>
 
-@if (hasil is not null)
-{
-    @if (sudahAda)
-    {
-        <div class="alert alert-secondary">Resit ini sudah ada. Tidak disimpan semula.</div>
-    }
-    else
-    {
-        <div class="alert @Kelas(hasil.Status)">@Mesej(hasil.Status)</div>
-    }
-    @if (hasil.Jumlah is not null)
-    {
-        <table class="table">
-            <tbody>
-                <tr><th>Kedai</th><td>@(hasil.Kedai ?? "-")</td></tr>
-                <tr><th>Tarikh</th><td>@(hasil.Tarikh ?? "-")</td></tr>
-                <tr><th>No. resit</th><td>@(hasil.NoResit ?? "-")</td></tr>
-                <tr><th>Jumlah</th><td>RM @(hasil.Jumlah?.ToString("N2"))</td></tr>
-            </tbody>
-        </table>
+    @* Kanan: apa yang AI baca, dan bukti bagi setiap barang *@
+    <section class="hasil" aria-label="Hasil bacaan">
+        <div aria-live="polite">
+            @if (sedangProses)
+            {
+                <WaitingStatus Tajuk="Membaca resit" Nota="Ini boleh mengambil masa satu hingga dua minit." />
+            }
 
-        <button class="btn btn-primary mb-3" @onclick="SemakCukaiAsync" disabled="@sedangKerja">
-            Semak pelepasan cukai
-        </button>
-    }
-}
+            @if (ralat is not null)
+            {
+                <p class="makluman" role="alert">@ralat</p>
+            }
 
-@if (sedangSemak)
-{
-    <div class="alert alert-info">AI sedang menyemak setiap barang dengan panduan LHDN.</div>
-}
-
-@if (cukai is not null)
-{
-    <h2>Pelepasan cukai</h2>
-
-    @if (cukai.Masalah != "")
-    {
-        <div class="alert alert-warning">Tidak dapat disemak: @cukai.Masalah.</div>
-    }
-    else if (cukai.Item.Count == 0)
-    {
-        <div class="alert alert-warning">Tiada barang dapat dibaca daripada resit ini.</div>
-    }
-    else if (cukai.Item.All(x => x.Keputusan == "TIADA_PANDUAN"))
-    {
-        <div class="alert alert-info">Panduan LHDN bagi tahun @cukai.Tahun belum dimuatkan.</div>
-    }
-    else
-    {
-        <table class="table">
-            <thead>
-                <tr><th>Barang</th><th>Keputusan</th><th>Rujukan</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var x in cukai.Item)
+            @if (hasil is not null)
+            {
+                @if (hasil.Jumlah is not null)
                 {
-                    <tr>
-                        <td>@x.Item</td>
-                        <td><span class="badge @KelasCukai(x.Keputusan)">@MesejCukai(x.Keputusan)</span></td>
-                        <td>
-                            @if (x.Rujukan != "")
-                            {
-                                <details>
-                                    <summary>@x.Rujukan</summary>
-                                    <small>@x.Bukti</small>
-                                </details>
-                            }
-                            else
-                            {
-                                <span>-</span>
-                            }
-                        </td>
-                    </tr>
+                    <header class="butiran">
+                        <h1>@(hasil.Kedai ?? "Resit")</h1>
+                        <p class="jumlah">RM @(hasil.Jumlah?.ToString("N2"))</p>
+                        <p class="nota">@Butiran(hasil)</p>
+                    </header>
                 }
-            </tbody>
-        </table>
-        <p class="text-muted">Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut.</p>
-    }
-}
+                else
+                {
+                    <h1>@(hasil.Status == "DITOLAK" ? "Gambar ini bukan resit" : "Jumlah tidak dapat disahkan")</h1>
+                }
+
+                @if (Mesej(hasil.Status) is { } mesej)
+                {
+                    <p class="@(hasil.Jumlah is null ? "" : "makluman")">@mesej</p>
+                }
+
+                @if (sudahAda)
+                {
+                    <p class="nota">Resit ini sudah ada dalam senarai, jadi ia tidak disimpan semula.@(cukai is null ? " Semakan cukai masih boleh dibuat." : "")</p>
+                }
+            }
+        </div>
+
+        @if (hasil?.Jumlah is not null && cukai is null && !sedangSemak)
+        {
+            <button type="button" class="btn btn-primary" @onclick="SemakCukaiAsync" disabled="@sedangKerja">
+                Semak pelepasan cukai
+            </button>
+        }
+
+        <div aria-live="polite">
+            @if (sedangSemak)
+            {
+                <WaitingStatus Tajuk="Menyemak setiap barang dengan panduan LHDN" Nota="Lebih banyak barang, lebih lama masa yang diperlukan." />
+            }
+
+            @if (cukai is not null)
+            {
+                <h2>Pelepasan cukai</h2>
+
+                @if (cukai.Masalah != "")
+                {
+                    <p class="makluman">Tidak dapat disemak kerana @cukai.Masalah. Cuba gambar yang lebih jelas, dengan tarikh resit kelihatan.</p>
+                }
+                else if (cukai.Item.Count == 0)
+                {
+                    <p class="makluman">Tiada barang dapat dibaca daripada resit ini. Cuba gambar yang menunjukkan senarai barang dengan jelas.</p>
+                }
+                else if (cukai.Item.All(x => x.Keputusan == "TIADA_PANDUAN"))
+                {
+                    <p class="makluman">Panduan LHDN bagi tahun @cukai.Tahun belum dimuatkan.</p>
+                }
+                else
+                {
+                    <ul class="barang">
+                        @foreach (var (x, i) in cukai.Item.OrderBy(x => Susunan(x.Keputusan)).Select((x, i) => (x, i)))
+                        {
+                            <li>
+                                <div class="baris">
+                                    <span class="nama-barang">@x.Item</span>
+                                    <span class="keputusan @KelasCukai(x.Keputusan)">@MesejCukai(x.Keputusan)</span>
+                                </div>
+
+                                @if (x.Keputusan is "MUNGKIN_LAYAK" or "DIKECUALIKAN" && x.Bukti != "")
+                                {
+                                    var penuh = dibuka.Contains(i);
+                                    var (awal, tebal, akhir) = Petikan(x, penuh);
+                                    <figure class="petikan">
+                                        <div class="muka">
+                                            <span class="muka-label">Muka surat</span>
+                                            <span class="muka-nombor">@MukaSurat(x.Rujukan)</span>
+                                        </div>
+                                        <div class="petikan-isi">
+                                            <blockquote id="petikan-@i" class="@(penuh ? "" : "ringkas")">@awal<strong>@tebal</strong>@akhir</blockquote>
+                                            @if (x.Bukti.Length > HadRingkas)
+                                            {
+                                                <button type="button" class="btn-teks" aria-expanded="@(penuh ? "true" : "false")"
+                                                        aria-controls="petikan-@i" @onclick="() => TukarPetikan(i)">
+                                                    @(penuh ? "Tutup petikan" : "Baca penuh")
+                                                </button>
+                                            }
+                                            <figcaption>@Sumber(x.Rujukan)</figcaption>
+                                        </div>
+                                    </figure>
+                                }
+                            </li>
+                        }
+                    </ul>
+                    <p class="nota">Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut.</p>
+                }
+            }
+        </div>
+    </section>
+</div>
 
 @code {
     private const long SaizMaksimum = 10 * 1024 * 1024;
+
+    // Petikan yang lebih panjang daripada ini mendapat butang "Baca penuh"
+    private const int HadRingkas = 220;
 
     private bool sedangProses;
     private bool sedangSemak;
@@ -114,6 +163,13 @@
     private byte[] gambar = [];
     private string namaFail = "";
 
+    // Untuk paparan sahaja: gambar kecil, dan petikan yang sedang dibuka
+    private string? pratonton;
+    private bool gambarBesar;
+    private readonly HashSet<int> dibuka = [];
+
+    private bool adaResit => sedangProses || hasil is not null || pratonton is not null;
+
     private bool sedangKerja => sedangProses || sedangSemak;
 
     private async Task ProsesAsync(InputFileChangeEventArgs e)
@@ -122,14 +178,19 @@
         hasil = null;
         cukai = null;
         sudahAda = false;
+        pratonton = null;
+        gambarBesar = false;
+        dibuka.Clear();
 
         if (e.File.Size > SaizMaksimum)
         {
-            ralat = "Saiz gambar melebihi 10 MB.";
+            ralat = "Saiz gambar melebihi 10 MB. Pilih gambar yang lebih kecil.";
             return;
         }
 
         sedangProses = true;
+        pratonton = await BuatPratontonAsync(e.File);
+        StateHasChanged();
         await CubaAsync(async () =>
         {
             using var memori = new MemoryStream();
@@ -151,9 +212,27 @@
     {
         ralat = null;
         cukai = null;
+        dibuka.Clear();
         sedangSemak = true;
         await CubaAsync(async () => cukai = await Service.SemakCukaiAsync(gambar, namaFail));
         sedangSemak = false;
+    }
+
+    // Kecilkan gambar dalam pelayar sebelum dihantar melalui SignalR. Gagal di sini tidak menghalang bacaan AI
+    private static async Task<string?> BuatPratontonAsync(IBrowserFile fail)
+    {
+        try
+        {
+            var kecil = await fail.RequestImageFileAsync("image/jpeg", 900, 900).AsTask().WaitAsync(TimeSpan.FromSeconds(10));
+            using var memori = new MemoryStream();
+            await using var sumber = kecil.OpenReadStream(SaizMaksimum);
+            await sumber.CopyToAsync(memori);
+            return $"data:image/jpeg;base64,{Convert.ToBase64String(memori.ToArray())}";
+        }
+        catch (Exception ex) when (ex is TimeoutException or IOException or Microsoft.JSInterop.JSException)
+        {
+            return null;
+        }
     }
 
     // Jalankan kerja yang memanggil servis AI, dan tukar ralat kepada mesej
@@ -165,11 +244,11 @@
         }
         catch (HttpRequestException)
         {
-            ralat = "Servis AI tidak dapat dihubungi. Pastikan servis Python sedang berjalan.";
+            ralat = "Servis AI tidak dapat dihubungi. Jalankan start.bat, kemudian cuba lagi.";
         }
         catch (TaskCanceledException)
         {
-            ralat = "AI mengambil masa terlalu lama. Cuba lagi.";
+            ralat = "AI mengambil masa terlalu lama. Cuba lagi, atau pilih gambar yang lebih kecil.";
         }
         catch (InvalidOperationException ex)
         {
@@ -177,36 +256,71 @@
         }
     }
 
-    private static string Mesej(string status) => status switch
+    // Apa yang perlu dibuat seterusnya. null bermaksud tiada apa yang perlu diberitahu
+    private static string? Mesej(string status) => status switch
     {
-        "OK" => "Resit berjaya dibaca.",
-        "SEMAK" => "Resit dibaca, tetapi cara bayaran tidak dapat disahkan. Sila semak.",
-        "MUAT NAIK SEMULA" => "Jumlah tidak dapat disahkan. Sila muat naik gambar yang lebih jelas.",
-        "DITOLAK" => "Gambar ini bukan resit.",
-        _ => status
+        "OK" => null,
+        "DITOLAK" => "Pilih gambar resit pembelian. Penyata, surat dan borang tidak dapat disemak.",
+        "MUAT NAIK SEMULA" => "Ambil gambar semula di tempat yang terang, dengan seluruh resit kelihatan.",
+        _ => "Cara bayaran tidak dapat disahkan. Bandingkan jumlah ini dengan gambar resit."
     };
 
-    private static string Kelas(string status) => status switch
-    {
-        "OK" => "alert-success",
-        "DITOLAK" => "alert-danger",
-        _ => "alert-warning"
-    };
+    // Satu baris di bawah tajuk: tarikh, nombor resit, dan apa yang tidak dapat dibaca
+    private static string Butiran(ReceiptResult r) =>
+        (r.Tarikh ?? "Tarikh tidak dapat dibaca")
+        + (r.NoResit is null ? "" : $", no. {r.NoResit}")
+        + (r.Kedai is null ? ". Nama kedai tidak dapat dibaca." : "");
 
     private static string MesejCukai(string keputusan) => keputusan switch
     {
         "MUNGKIN_LAYAK" => "Mungkin layak",
         "DIKECUALIKAN" => "Dikecualikan",
         "TIDAK_BERKAITAN" => "Tidak berkaitan",
-        "TIDAK_PASTI" => "Tidak pasti",
-        _ => keputusan
+        _ => "Tidak pasti"
     };
 
     private static string KelasCukai(string keputusan) => keputusan switch
     {
-        "MUNGKIN_LAYAK" => "text-bg-success",
-        "DIKECUALIKAN" => "text-bg-danger",
-        "TIDAK_PASTI" => "text-bg-warning",
-        _ => "text-bg-secondary"
+        "MUNGKIN_LAYAK" => "k-layak",
+        "DIKECUALIKAN" => "k-kecuali",
+        "TIDAK_BERKAITAN" => "k-kaitan",
+        _ => "k-pasti"
     };
+
+    // Yang paling penting kepada pengguna berada di atas
+    private static int Susunan(string keputusan) => keputusan switch
+    {
+        "MUNGKIN_LAYAK" => 0,
+        "DIKECUALIKAN" => 1,
+        "TIDAK_BERKAITAN" => 3,
+        _ => 2
+    };
+
+    private void TukarPetikan(int i)
+    {
+        if (!dibuka.Remove(i)) dibuka.Add(i);
+    }
+
+    // Rujukan berbentuk "Nota Penerangan BE 2025, G9(i), muka surat 22" atau "... 22-23"
+    private static string MukaSurat(string rujukan) => Regex.Match(rujukan, @"muka surat (\d+(-\d+)?)").Groups[1].Value.Replace('-', '–');
+
+    private static string Sumber(string rujukan) => rujukan.Split(", muka surat")[0];
+
+    // Pecahkan bukti kepada tiga, supaya frasa yang menjadi sebab pengecualian boleh ditebalkan
+    private static (string Awal, string Tebal, string Akhir) Petikan(TaxReliefItem x, bool penuh)
+    {
+        const string penanda = "tidak termasuk ";
+        var letak = x.Sebab.IndexOf(penanda, StringComparison.OrdinalIgnoreCase);
+        var frasa = letak < 0 ? "" : x.Sebab[(letak + penanda.Length)..].Trim();
+        var mula = frasa == "" ? -1 : x.Bukti.IndexOf(frasa, StringComparison.OrdinalIgnoreCase);
+        if (mula < 0) return (x.Bukti, "", "");
+
+        // Jika frasa berada jauh di bawah, versi ringkas bermula berhampirannya supaya sebab itu tetap kelihatan
+        var dari = 0;
+        if (!penuh && mula > HadRingkas / 2)
+        {
+            dari = x.Bukti.LastIndexOf(' ', mula - HadRingkas / 3) + 1;
+        }
+        return ((dari > 0 ? "… " : "") + x.Bukti[dari..mula], x.Bukti.Substring(mula, frasa.Length), x.Bukti[(mula + frasa.Length)..]);
+    }
 }

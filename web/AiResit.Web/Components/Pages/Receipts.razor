@@ -9,23 +9,31 @@
 
 @if (senarai.Count == 0)
 {
-    <p>Belum ada resit disimpan.</p>
+    <p>Belum ada resit disimpan. Resit yang berjaya dibaca akan muncul di sini.</p>
+    <a class="btn btn-primary" href="">Semak resit pertama</a>
 }
 else
 {
-    <table class="table">
-        <thead>
-            <tr><th>Kedai</th><th>Tarikh</th><th>No. resit</th><th class="text-end">Jumlah (RM)</th><th>Status</th></tr>
+    @* role ditulis semula, kerana CSS telefon menukar paparan jadual dan pembaca skrin boleh kehilangan strukturnya *@
+    <table class="senarai" role="table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th role="columnheader">Kedai</th>
+                <th role="columnheader">Tarikh</th>
+                <th role="columnheader">No. resit</th>
+                <th role="columnheader">Bacaan</th>
+                <th role="columnheader" class="jumlah">Jumlah (RM)</th>
+            </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             @foreach (var resit in senarai)
             {
-                <tr>
-                    <td>@(resit.Kedai ?? "-")</td>
-                    <td>@(resit.Tarikh ?? "-")</td>
-                    <td>@(resit.NoResit ?? "-")</td>
-                    <td class="text-end">@resit.Jumlah.ToString("N2")</td>
-                    <td><span class="badge @(resit.Status == "OK" ? "text-bg-success" : "text-bg-warning")">@resit.Status</span></td>
+                <tr role="row">
+                    <td role="cell" class="kedai @(resit.Kedai is null ? "tiada" : "")">@(resit.Kedai ?? "Nama kedai tidak dibaca")</td>
+                    <td role="cell" class="tarikh @(resit.Tarikh is null ? "tiada" : "")">@(resit.Tarikh ?? "Tarikh tidak dibaca")</td>
+                    <td role="cell" class="nombor">@resit.NoResit</td>
+                    <td role="cell" class="bacaan">@(resit.Status == "OK" ? "Disahkan" : "Perlu disemak")</td>
+                    <td role="cell" class="jumlah">@resit.Jumlah.ToString("N2")</td>
                 </tr>
             }
         </tbody>

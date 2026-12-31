@@ -1,0 +1,32 @@
+@implements IDisposable
+
+@* Tanda bahawa AI sedang bekerja: bar bergerak dan masa berlalu. Tiada peratus, kerana baki masa tidak diketahui *@
+<div class="menunggu">
+    <div class="bar" aria-hidden="true"></div>
+    <div class="baris">
+        <p class="tajuk">@Tajuk</p>
+        <p class="masa" role="timer" aria-live="off" aria-label="Masa berlalu">@($"{(int)masa.TotalMinutes}:{masa.Seconds:00}")</p>
+    </div>
+    <p class="nota">@Nota</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Tajuk { get; set; } = "";
+    [Parameter] public string Nota { get; set; } = "";
+
+    private readonly PeriodicTimer pemasa = new(TimeSpan.FromSeconds(1));
+    private readonly long mula = TimeProvider.System.GetTimestamp();
+    private TimeSpan masa;
+
+    // Kemas kini masa setiap saat, sehingga Dispose menghentikan pemasa
+    protected override async Task OnInitializedAsync()
+    {
+        while (await pemasa.WaitForNextTickAsync())
+        {
+            masa = TimeProvider.System.GetElapsedTime(mula);
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose() => pemasa.Dispose();
+}

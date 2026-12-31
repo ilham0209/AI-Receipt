@@ -1,0 +1,46 @@
+.menunggu {
+    padding: 0 1.25rem 1rem;
+    background: var(--kertas);
+    border: 1px solid var(--garis);
+    overflow: hidden;
+}
+
+/* Bar bergerak berterusan: menunjukkan kerja sedang berjalan, bukan peratus siap */
+.bar {
+    height: 4px;
+    margin: 0 -1.25rem 1rem;
+    background: linear-gradient(var(--tinta), var(--tinta)) no-repeat 0 0 / 30% 100% var(--garis);
+    animation: gerak 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes gerak {
+    to {
+        background-position: 100% 0;
+    }
+}
+
+.baris {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+p {
+    margin: 0;
+}
+
+.tajuk {
+    font-weight: 600;
+}
+
+.masa {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.nota {
+    margin-top: 0.25rem;
+    color: var(--kaitan);
+}

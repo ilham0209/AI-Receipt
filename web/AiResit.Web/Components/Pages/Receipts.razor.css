@@ -1,0 +1,98 @@
+.senarai {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+th, td {
+    padding: 0.875rem 1.5rem 0.875rem 0;
+    vertical-align: baseline;
+    border-bottom: 1px solid var(--garis);
+    overflow-wrap: anywhere;
+}
+
+th {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--kaitan);
+}
+
+.kedai {
+    font-weight: 600;
+}
+
+.tiada {
+    font-weight: 400;
+    color: var(--kaitan);
+}
+
+.jumlah {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.jumlah {
+    font-weight: 700;
+}
+
+/* Telefon: setiap resit menjadi dua atau tiga baris, tanpa tatal mendatar */
+@media (max-width: 767.98px) {
+    .senarai, tbody {
+        display: block;
+    }
+
+    .senarai {
+        border-top: 1px solid var(--garis);
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.125rem 1.25rem;
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    td {
+        padding: 0;
+        border: 0;
+    }
+
+    .kedai {
+        grid-area: 1 / 1;
+    }
+
+    td.jumlah {
+        grid-area: 1 / 2;
+    }
+
+    .tarikh, .nombor, .bacaan {
+        color: var(--kaitan);
+    }
+
+    .tarikh {
+        grid-area: 2 / 1;
+    }
+
+    .bacaan {
+        grid-area: 2 / 2;
+        text-align: right;
+    }
+
+    .nombor {
+        grid-area: 3 / 1 / 4 / 3;
+    }
+
+        .nombor:not(:empty)::before {
+            content: "No. ";
+        }
+}
