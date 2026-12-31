@@ -1,16 +1,17 @@
 @page "/senarai"
+@inject IStringLocalizer<Texts> T
 @using AiResit.Web.Data
 @using Microsoft.EntityFrameworkCore
 @inject IDbContextFactory<AppDbContext> Factory
 
-<PageTitle>Senarai resit</PageTitle>
+<PageTitle>@T["Senarai resit"]</PageTitle>
 
-<h1>Senarai resit</h1>
+<h1>@T["Senarai resit"]</h1>
 
 @if (senarai.Count == 0)
 {
-    <p>Belum ada resit disimpan. Resit yang berjaya dibaca akan muncul di sini.</p>
-    <a class="btn btn-primary" href="">Semak resit pertama</a>
+    <p>@T["Belum ada resit disimpan. Resit yang berjaya dibaca akan muncul di sini."]</p>
+    <a class="btn btn-primary" href="">@T["Semak resit pertama"]</a>
 }
 else
 {
@@ -18,21 +19,21 @@ else
     <table class="senarai" role="table">
         <thead role="rowgroup">
             <tr role="row">
-                <th role="columnheader">Kedai</th>
-                <th role="columnheader">Tarikh</th>
-                <th role="columnheader">No. resit</th>
-                <th role="columnheader">Bacaan</th>
-                <th role="columnheader" class="jumlah">Jumlah (RM)</th>
+                <th role="columnheader">@T["Kedai"]</th>
+                <th role="columnheader">@T["Tarikh"]</th>
+                <th role="columnheader">@T["No. resit"]</th>
+                <th role="columnheader">@T["Bacaan"]</th>
+                <th role="columnheader" class="jumlah">@T["Jumlah (RM)"]</th>
             </tr>
         </thead>
         <tbody role="rowgroup">
             @foreach (var resit in senarai)
             {
                 <tr role="row">
-                    <td role="cell" class="kedai @(resit.Kedai is null ? "tiada" : "")">@(resit.Kedai ?? "Nama kedai tidak dibaca")</td>
-                    <td role="cell" class="tarikh @(resit.Tarikh is null ? "tiada" : "")">@(resit.Tarikh ?? "Tarikh tidak dibaca")</td>
+                    <td role="cell" class="kedai @(resit.Kedai is null ? "tiada" : "")">@(resit.Kedai ?? T["Nama kedai tidak dibaca"].Value)</td>
+                    <td role="cell" class="tarikh @(resit.Tarikh is null ? "tiada" : "")">@(resit.Tarikh ?? T["Tarikh tidak dibaca"].Value)</td>
                     <td role="cell" class="nombor">@resit.NoResit</td>
-                    <td role="cell" class="bacaan">@(resit.Status == "OK" ? "Disahkan" : "Perlu disemak")</td>
+                    <td role="cell" class="bacaan">@(resit.Status == "OK" ? T["Disahkan"].Value : T["Perlu disemak"].Value)</td>
                     <td role="cell" class="jumlah">@resit.Jumlah.ToString("N2")</td>
                 </tr>
             }

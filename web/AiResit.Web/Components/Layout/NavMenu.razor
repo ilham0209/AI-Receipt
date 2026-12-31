@@ -1,9 +1,24 @@
+@inject IStringLocalizer<Texts> T
+@inject NavigationManager Nav
+
 <header class="bar">
     <div class="bar-dalam">
         <a class="nama" href="">AI Resit</a>
-        <nav aria-label="Menu utama">
-            <NavLink class="pautan" href="" Match="NavLinkMatch.All">Semak resit</NavLink>
-            <NavLink class="pautan" href="senarai">Senarai resit</NavLink>
+        <nav aria-label="@T["Menu utama"]">
+            <NavLink class="pautan" href="" Match="NavLinkMatch.All">@T["Semak resit"]</NavLink>
+            <NavLink class="pautan" href="senarai">@T["Senarai resit"]</NavLink>
         </nav>
+        @* Muat semula penuh diperlukan, kerana bahasa ditetapkan apabila sambungan Blazor bermula *@
+        <a class="bahasa" href="@alamat" lang="@(inggeris ? "ms" : "en")" data-enhance-nav="false">
+            <span class="penuh">@(inggeris ? "Bahasa Melayu" : "English")</span>
+            <span class="pendek" aria-hidden="true">@(inggeris ? "BM" : "EN")</span>
+        </a>
     </div>
 </header>
+
+@code {
+    private static bool inggeris => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+
+    private string alamat =>
+        $"bahasa/{(inggeris ? "ms-MY" : "en")}?balik={Uri.EscapeDataString(Nav.ToBaseRelativePath(Nav.Uri))}";
+}

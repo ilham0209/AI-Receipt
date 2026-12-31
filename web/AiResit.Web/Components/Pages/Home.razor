@@ -3,48 +3,49 @@
 @using System.Text.RegularExpressions
 @using AiResit.Web.Services
 @inject ReceiptService Service
+@inject IStringLocalizer<Texts> T
 <PageTitle>AI Resit</PageTitle>
 
 <div class="kerja @(adaResit ? "kerja-dua" : "")">
 
     @* Kiri: gambar resit. InputFile mesti kekal di tempat yang sama, kerana Blazor membaca fail daripadanya *@
-    <section class="sisi" aria-label="Gambar resit">
+    <section class="sisi" aria-label="@T["Gambar resit"]">
         @if (!adaResit)
         {
-            <h1>Semak resit</h1>
-            <p>Muat naik gambar resit untuk melihat barang yang mungkin boleh dituntut, bersama petikan daripada panduan LHDN.</p>
+            <h1>@T["Semak resit"]</h1>
+            <p>@T["Muat naik gambar resit untuk melihat barang yang mungkin boleh dituntut, bersama petikan daripada panduan LHDN."]</p>
         }
 
         @if (pratonton is not null)
         {
-            <img class="gambar @(gambarBesar ? "gambar-besar" : "")" src="@pratonton" alt="Resit yang dimuat naik" />
+            <img class="gambar @(gambarBesar ? "gambar-besar" : "")" src="@pratonton" alt="@T["Resit yang dimuat naik"]" />
             <button type="button" class="btn-teks hanya-kecil" aria-expanded="@(gambarBesar ? "true" : "false")"
                     @onclick="() => gambarBesar = !gambarBesar">
-                @(gambarBesar ? "Kecilkan gambar" : "Besarkan gambar")
+                @(gambarBesar ? T["Kecilkan gambar"] : T["Besarkan gambar"])
             </button>
         }
 
         <label class="muat-naik @(adaResit ? "muat-naik-kecil" : "") @(sedangKerja ? "muat-naik-tutup" : "")">
             <InputFile OnChange="ProsesAsync" accept="image/jpeg,image/png" disabled="@sedangKerja" />
-            <span class="muat-naik-butang">@(adaResit ? "Pilih resit lain" : "Pilih gambar resit")</span>
+            <span class="muat-naik-butang">@(adaResit ? T["Pilih resit lain"] : T["Pilih gambar resit"])</span>
             @if (!adaResit)
             {
-                <span class="nota">JPG atau PNG, tidak melebihi 10 MB</span>
+                <span class="nota">@T["JPG atau PNG, tidak melebihi 10 MB"]</span>
             }
         </label>
     </section>
 
     @* Kanan: apa yang AI baca, dan bukti bagi setiap barang *@
-    <section class="hasil" aria-label="Hasil bacaan">
+    <section class="hasil" aria-label="@T["Hasil bacaan"]">
         <div aria-live="polite">
             @if (sedangProses)
             {
-                <WaitingStatus Tajuk="Membaca resit" Nota="Ini boleh mengambil masa satu hingga dua minit." />
+                <WaitingStatus Tajuk="@T["Membaca resit"]" Nota="@T["Ini boleh mengambil masa satu hingga dua minit."]" />
             }
 
             @if (ralat is not null)
             {
-                <p class="makluman" role="alert">@ralat</p>
+                <p class="makluman" role="alert">@T[ralat]</p>
             }
 
             @if (hasil is not null)
@@ -52,14 +53,14 @@
                 @if (hasil.Jumlah is not null)
                 {
                     <header class="butiran">
-                        <h1>@(hasil.Kedai ?? "Resit")</h1>
+                        <h1>@(hasil.Kedai ?? T["Resit"].Value)</h1>
                         <p class="jumlah">RM @(hasil.Jumlah?.ToString("N2"))</p>
                         <p class="nota">@Butiran(hasil)</p>
                     </header>
                 }
                 else
                 {
-                    <h1>@(hasil.Status == "DITOLAK" ? "Gambar ini bukan resit" : "Jumlah tidak dapat disahkan")</h1>
+                    <h1>@(hasil.Status == "DITOLAK" ? T["Gambar ini bukan resit"] : T["Jumlah tidak dapat disahkan"])</h1>
                 }
 
                 @if (Mesej(hasil.Status) is { } mesej)
@@ -69,7 +70,7 @@
 
                 @if (sudahAda)
                 {
-                    <p class="nota">Resit ini sudah ada dalam senarai, jadi ia tidak disimpan semula.@(cukai is null ? " Semakan cukai masih boleh dibuat." : "")</p>
+                    <p class="nota">@T["Resit ini sudah ada dalam senarai, jadi ia tidak disimpan semula."] @(cukai is null ? T["Semakan cukai masih boleh dibuat."] : "")</p>
                 }
             }
         </div>
@@ -77,34 +78,38 @@
         @if (hasil?.Jumlah is not null && cukai is null && !sedangSemak)
         {
             <button type="button" class="btn btn-primary" @onclick="SemakCukaiAsync" disabled="@sedangKerja">
-                Semak pelepasan cukai
+                @T["Semak pelepasan cukai"]
             </button>
         }
 
         <div aria-live="polite">
             @if (sedangSemak)
             {
-                <WaitingStatus Tajuk="Menyemak setiap barang dengan panduan LHDN" Nota="Lebih banyak barang, lebih lama masa yang diperlukan." />
+                <WaitingStatus Tajuk="@T["Menyemak setiap barang dengan panduan LHDN"]" Nota="@T["Lebih banyak barang, lebih lama masa yang diperlukan."]" />
             }
 
             @if (cukai is not null)
             {
-                <h2>Pelepasan cukai</h2>
+                <h2>@T["Pelepasan cukai"]</h2>
 
                 @if (cukai.Masalah != "")
                 {
-                    <p class="makluman">Tidak dapat disemak kerana @cukai.Masalah. Cuba gambar yang lebih jelas, dengan tarikh resit kelihatan.</p>
+                    <p class="makluman">@T["Tidak dapat disemak kerana {0}. Cuba gambar yang lebih jelas, dengan tarikh resit kelihatan.", T[cukai.Masalah]]</p>
                 }
                 else if (cukai.Item.Count == 0)
                 {
-                    <p class="makluman">Tiada barang dapat dibaca daripada resit ini. Cuba gambar yang menunjukkan senarai barang dengan jelas.</p>
+                    <p class="makluman">@T["Tiada barang dapat dibaca daripada resit ini. Cuba gambar yang menunjukkan senarai barang dengan jelas."]</p>
                 }
                 else if (cukai.Item.All(x => x.Keputusan == "TIADA_PANDUAN"))
                 {
-                    <p class="makluman">Panduan LHDN bagi tahun @cukai.Tahun belum dimuatkan.</p>
+                    <p class="makluman">@T["Panduan LHDN bagi tahun {0} belum dimuatkan.", cukai.Tahun!]</p>
                 }
                 else
                 {
+                    @if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")
+                    {
+                        <p class="nota">Quotes are shown in Malay, as published in the official LHDN (Malaysian tax authority) guide.</p>
+                    }
                     <ul class="barang">
                         @foreach (var (x, i) in cukai.Item.OrderBy(x => Susunan(x.Keputusan)).Select((x, i) => (x, i)))
                         {
@@ -120,16 +125,16 @@
                                     var (awal, tebal, akhir) = Petikan(x, penuh);
                                     <figure class="petikan">
                                         <div class="muka">
-                                            <span class="muka-label">Muka surat</span>
+                                            <span class="muka-label">@T["Muka surat"]</span>
                                             <span class="muka-nombor">@MukaSurat(x.Rujukan)</span>
                                         </div>
                                         <div class="petikan-isi">
-                                            <blockquote id="petikan-@i" class="@(penuh ? "" : "ringkas")">@awal<strong>@tebal</strong>@akhir</blockquote>
+                                            <blockquote lang="ms" id="petikan-@i" class="@(penuh ? "" : "ringkas")">@awal<strong>@tebal</strong>@akhir</blockquote>
                                             @if (x.Bukti.Length > HadRingkas)
                                             {
                                                 <button type="button" class="btn-teks" aria-expanded="@(penuh ? "true" : "false")"
                                                         aria-controls="petikan-@i" @onclick="() => TukarPetikan(i)">
-                                                    @(penuh ? "Tutup petikan" : "Baca penuh")
+                                                    @(penuh ? T["Tutup petikan"] : T["Baca penuh"])
                                                 </button>
                                             }
                                             <figcaption>@Sumber(x.Rujukan)</figcaption>
@@ -139,7 +144,7 @@
                             </li>
                         }
                     </ul>
-                    <p class="nota">Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut.</p>
+                    <p class="nota">@T["Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut."]</p>
                 }
             }
         </div>
@@ -155,6 +160,7 @@
     private bool sedangProses;
     private bool sedangSemak;
     private bool sudahAda;
+    // Teks Melayu, termasuk mesej daripada servis Python. Diterjemah semasa dipaparkan
     private string? ralat;
     private ReceiptResult? hasil;
     private TaxReliefResult? cukai;
@@ -257,26 +263,26 @@
     }
 
     // Apa yang perlu dibuat seterusnya. null bermaksud tiada apa yang perlu diberitahu
-    private static string? Mesej(string status) => status switch
+    private string? Mesej(string status) => status switch
     {
         "OK" => null,
-        "DITOLAK" => "Pilih gambar resit pembelian. Penyata, surat dan borang tidak dapat disemak.",
-        "MUAT NAIK SEMULA" => "Ambil gambar semula di tempat yang terang, dengan seluruh resit kelihatan.",
-        _ => "Cara bayaran tidak dapat disahkan. Bandingkan jumlah ini dengan gambar resit."
+        "DITOLAK" => T["Pilih gambar resit pembelian. Penyata, surat dan borang tidak dapat disemak."].Value,
+        "MUAT NAIK SEMULA" => T["Ambil gambar semula di tempat yang terang, dengan seluruh resit kelihatan."].Value,
+        _ => T["Cara bayaran tidak dapat disahkan. Bandingkan jumlah ini dengan gambar resit."].Value
     };
 
     // Satu baris di bawah tajuk: tarikh, nombor resit, dan apa yang tidak dapat dibaca
-    private static string Butiran(ReceiptResult r) =>
-        (r.Tarikh ?? "Tarikh tidak dapat dibaca")
+    private string Butiran(ReceiptResult r) =>
+        (r.Tarikh ?? T["Tarikh resit tidak dapat dibaca"].Value)
         + (r.NoResit is null ? "" : $", no. {r.NoResit}")
-        + (r.Kedai is null ? ". Nama kedai tidak dapat dibaca." : "");
+        + (r.Kedai is null ? ". " + T["Nama kedai tidak dapat dibaca."] : "");
 
-    private static string MesejCukai(string keputusan) => keputusan switch
+    private string MesejCukai(string keputusan) => keputusan switch
     {
-        "MUNGKIN_LAYAK" => "Mungkin layak",
-        "DIKECUALIKAN" => "Dikecualikan",
-        "TIDAK_BERKAITAN" => "Tidak berkaitan",
-        _ => "Tidak pasti"
+        "MUNGKIN_LAYAK" => T["Mungkin layak"].Value,
+        "DIKECUALIKAN" => T["Dikecualikan"].Value,
+        "TIDAK_BERKAITAN" => T["Tidak berkaitan"].Value,
+        _ => T["Tidak pasti"].Value
     };
 
     private static string KelasCukai(string keputusan) => keputusan switch

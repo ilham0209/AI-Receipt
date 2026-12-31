@@ -1,15 +1,16 @@
 @page "/Error"
+@inject IStringLocalizer<Texts> T
 @using System.Diagnostics
 
-<PageTitle>Ralat</PageTitle>
+<PageTitle>@T["Ralat"]</PageTitle>
 
-<h1>Laman tidak dapat dipaparkan</h1>
-<p>Berlaku ralat semasa memproses permintaan ini. Cuba lagi, atau jalankan semula start.bat jika ia berulang.</p>
-<a class="btn btn-primary" href="">Semak resit</a>
+<h1>@T["Laman tidak dapat dipaparkan"]</h1>
+<p>@T["Berlaku ralat semasa memproses permintaan ini. Cuba lagi, atau jalankan semula start.bat jika ia berulang."]</p>
+<a class="btn btn-primary" href="">@T["Semak resit"]</a>
 
 @if (ShowRequestId)
 {
-    <p class="mt-4">Kod rujukan: <code>@RequestId</code></p>
+    <p class="mt-4">@T["Kod rujukan"]: <code>@RequestId</code></p>
 }
 
 @code{

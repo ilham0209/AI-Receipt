@@ -18,7 +18,7 @@ nav {
     gap: 1.25rem;
 }
 
-.nama, nav ::deep .pautan {
+.nama, .bahasa, nav ::deep .pautan {
     display: flex;
     align-items: center;
     min-height: 3.25rem;
@@ -28,6 +28,21 @@ nav {
 
 .nama {
     font-weight: 800;
+}
+
+.bahasa {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Telefon: singkatan sahaja. Nama penuh kekal untuk pembaca skrin */
+.penuh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 nav ::deep .pautan {
@@ -50,6 +65,21 @@ nav ::deep .pautan {
         gap: 3rem;
         padding: 0 2rem;
     }
+
+    .bahasa {
+        margin-left: auto;
+    }
+
+    .penuh {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+    }
+
+    .pendek {
+        display: none;
+    }
 }
 
 @media (max-width: 400px) {
@@ -57,7 +87,7 @@ nav ::deep .pautan {
         gap: 0.9rem;
     }
 
-    .nama, nav ::deep .pautan {
+    .nama, .bahasa, nav ::deep .pautan {
         font-size: 0.9375rem;
     }
 }

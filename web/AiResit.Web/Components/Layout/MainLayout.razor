@@ -1,4 +1,5 @@
 @inherits LayoutComponentBase
+@inject IStringLocalizer<Texts> T
 
 <NavMenu />
 
@@ -7,7 +8,7 @@
 </main>
 
 <div id="blazor-error-ui" data-nosnippet>
-    Laman ini menghadapi ralat.
-    <a href="." class="reload">Muat semula</a>
-    <button type="button" class="dismiss" aria-label="Tutup">Tutup</button>
+    @T["Laman ini menghadapi ralat."]
+    <a href="." class="reload">@T["Muat semula"]</a>
+    <button type="button" class="dismiss" >@T["Tutup"]</button>
 </div>

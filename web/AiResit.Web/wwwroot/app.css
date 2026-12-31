@@ -89,6 +89,10 @@ a {
         content: "Bahagian ini gagal dipaparkan. Muat semula halaman."
     }
 
+:lang(en) .blazor-error-boundary::after {
+    content: "This section could not be displayed. Reload the page."
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;

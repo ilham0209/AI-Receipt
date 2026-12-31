@@ -1,28 +1,30 @@
+@inject IStringLocalizer<Texts> T
+
 <script type="module" src="@Assets["Components/Layout/ReconnectModal.razor.js"]"></script>
 
 <dialog id="components-reconnect-modal" data-nosnippet>
     <div class="components-reconnect-container">
         <div class="components-rejoining-animation" aria-hidden="true"></div>
         <p class="components-reconnect-first-attempt-visible">
-            Menyambung semula kepada laman.
+            @T["Menyambung semula kepada laman."]
         </p>
         <p class="components-reconnect-repeated-attempt-visible">
-            Sambungan gagal. Mencuba lagi dalam <span id="components-seconds-to-next-attempt"></span> saat.
+            @T["Sambungan gagal. Mencuba lagi dalam"] <span id="components-seconds-to-next-attempt"></span> @T["saat."]
         </p>
         <p class="components-reconnect-failed-visible">
-            Tidak dapat menyambung semula. Pastikan start.bat masih berjalan, kemudian cuba lagi.
+            @T["Tidak dapat menyambung semula. Pastikan start.bat masih berjalan, kemudian cuba lagi."]
         </p>
         <button id="components-reconnect-button" class="components-reconnect-failed-visible">
-            Cuba lagi
+            @T["Cuba lagi"]
         </button>
         <p class="components-pause-visible">
-            Sesi ini dihentikan seketika oleh laman.
+            @T["Sesi ini dihentikan seketika oleh laman."]
         </p>
         <p class="components-resume-failed-visible">
-            Sesi tidak dapat disambung. Cuba lagi, atau muat semula halaman.
+            @T["Sesi tidak dapat disambung. Cuba lagi, atau muat semula halaman."]
         </p>
         <button id="components-resume-button" class="components-pause-visible components-resume-failed-visible">
-            Sambung
+            @T["Sambung"]
         </button>
     </div>
 </dialog>

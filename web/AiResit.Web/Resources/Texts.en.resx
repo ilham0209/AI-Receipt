@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Laman ini menghadapi ralat." xml:space="preserve">
+    <value>This page ran into an error.</value>
+  </data>
+  <data name="Muat semula" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Tutup" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Menu utama" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="Semak resit" xml:space="preserve">
+    <value>Check receipt</value>
+  </data>
+  <data name="Senarai resit" xml:space="preserve">
+    <value>Receipts</value>
+  </data>
+  <data name="Menyambung semula kepada laman." xml:space="preserve">
+    <value>Reconnecting to the site.</value>
+  </data>
+  <data name="Sambungan gagal. Mencuba lagi dalam" xml:space="preserve">
+    <value>Connection failed. Trying again in</value>
+  </data>
+  <data name="saat." xml:space="preserve">
+    <value>seconds.</value>
+  </data>
+  <data name="Tidak dapat menyambung semula. Pastikan start.bat masih berjalan, kemudian cuba lagi." xml:space="preserve">
+    <value>Could not reconnect. Make sure start.bat is still running, then try again.</value>
+  </data>
+  <data name="Cuba lagi" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Sesi ini dihentikan seketika oleh laman." xml:space="preserve">
+    <value>The site has paused this session.</value>
+  </data>
+  <data name="Sesi tidak dapat disambung. Cuba lagi, atau muat semula halaman." xml:space="preserve">
+    <value>The session could not be resumed. Try again, or reload the page.</value>
+  </data>
+  <data name="Sambung" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Halaman tidak dijumpai" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="Alamat ini tiada dalam AI Resit. Semak ejaannya, atau mula semula dengan resit anda." xml:space="preserve">
+    <value>This address does not exist in AI Resit. Check the spelling, or start again with your receipt.</value>
+  </data>
+  <data name="Ralat" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Laman tidak dapat dipaparkan" xml:space="preserve">
+    <value>The page could not be displayed</value>
+  </data>
+  <data name="Berlaku ralat semasa memproses permintaan ini. Cuba lagi, atau jalankan semula start.bat jika ia berulang." xml:space="preserve">
+    <value>Something went wrong while processing this request. Try again, or restart start.bat if it keeps happening.</value>
+  </data>
+  <data name="Kod rujukan" xml:space="preserve">
+    <value>Reference code</value>
+  </data>
+  <data name="Belum ada resit disimpan. Resit yang berjaya dibaca akan muncul di sini." xml:space="preserve">
+    <value>No receipts saved yet. Receipts that are read successfully will appear here.</value>
+  </data>
+  <data name="Semak resit pertama" xml:space="preserve">
+    <value>Check your first receipt</value>
+  </data>
+  <data name="Kedai" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+  <data name="Tarikh" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="No. resit" xml:space="preserve">
+    <value>Receipt no.</value>
+  </data>
+  <data name="Bacaan" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="Jumlah (RM)" xml:space="preserve">
+    <value>Total (RM)</value>
+  </data>
+  <data name="Nama kedai tidak dibaca" xml:space="preserve">
+    <value>Shop name not read</value>
+  </data>
+  <data name="Tarikh tidak dibaca" xml:space="preserve">
+    <value>Date not read</value>
+  </data>
+  <data name="Disahkan" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="Perlu disemak" xml:space="preserve">
+    <value>Needs checking</value>
+  </data>
+  <data name="Muat naik gambar resit untuk melihat barang yang mungkin boleh dituntut, bersama petikan daripada panduan LHDN." xml:space="preserve">
+    <value>Upload a photo of a receipt to see which items may be claimable, with the supporting passage from the Malaysian tax guide.</value>
+  </data>
+  <data name="JPG atau PNG, tidak melebihi 10 MB" xml:space="preserve">
+    <value>JPG or PNG, up to 10 MB</value>
+  </data>
+  <data name="Gambar resit" xml:space="preserve">
+    <value>Receipt photo</value>
+  </data>
+  <data name="Hasil bacaan" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="Resit yang dimuat naik" xml:space="preserve">
+    <value>Uploaded receipt</value>
+  </data>
+  <data name="Kecilkan gambar" xml:space="preserve">
+    <value>Shrink photo</value>
+  </data>
+  <data name="Besarkan gambar" xml:space="preserve">
+    <value>Enlarge photo</value>
+  </data>
+  <data name="Pilih resit lain" xml:space="preserve">
+    <value>Choose another receipt</value>
+  </data>
+  <data name="Pilih gambar resit" xml:space="preserve">
+    <value>Choose receipt photo</value>
+  </data>
+  <data name="Membaca resit" xml:space="preserve">
+    <value>Reading receipt</value>
+  </data>
+  <data name="Ini boleh mengambil masa satu hingga dua minit." xml:space="preserve">
+    <value>This can take one to two minutes.</value>
+  </data>
+  <data name="Resit" xml:space="preserve">
+    <value>Receipt</value>
+  </data>
+  <data name="Gambar ini bukan resit" xml:space="preserve">
+    <value>This photo is not a receipt</value>
+  </data>
+  <data name="Jumlah tidak dapat disahkan" xml:space="preserve">
+    <value>The total could not be verified</value>
+  </data>
+  <data name="Tarikh resit tidak dapat dibaca" xml:space="preserve">
+    <value>Date could not be read</value>
+  </data>
+  <data name="Nama kedai tidak dapat dibaca." xml:space="preserve">
+    <value>Shop name could not be read.</value>
+  </data>
+  <data name="Pilih gambar resit pembelian. Penyata, surat dan borang tidak dapat disemak." xml:space="preserve">
+    <value>Choose a photo of a purchase receipt. Statements, letters and forms cannot be checked.</value>
+  </data>
+  <data name="Ambil gambar semula di tempat yang terang, dengan seluruh resit kelihatan." xml:space="preserve">
+    <value>Take the photo again in good light, with the whole receipt visible.</value>
+  </data>
+  <data name="Cara bayaran tidak dapat disahkan. Bandingkan jumlah ini dengan gambar resit." xml:space="preserve">
+    <value>The payment method could not be verified. Compare this total with the receipt photo.</value>
+  </data>
+  <data name="Resit ini sudah ada dalam senarai, jadi ia tidak disimpan semula." xml:space="preserve">
+    <value>This receipt is already in your list, so it was not saved again.</value>
+  </data>
+  <data name="Semakan cukai masih boleh dibuat." xml:space="preserve">
+    <value>You can still check its tax relief.</value>
+  </data>
+  <data name="Semak pelepasan cukai" xml:space="preserve">
+    <value>Check tax relief</value>
+  </data>
+  <data name="Menyemak setiap barang dengan panduan LHDN" xml:space="preserve">
+    <value>Checking each item against the tax guide</value>
+  </data>
+  <data name="Lebih banyak barang, lebih lama masa yang diperlukan." xml:space="preserve">
+    <value>More items take longer to check.</value>
+  </data>
+  <data name="Pelepasan cukai" xml:space="preserve">
+    <value>Tax relief</value>
+  </data>
+  <data name="Tidak dapat disemak kerana {0}. Cuba gambar yang lebih jelas, dengan tarikh resit kelihatan." xml:space="preserve">
+    <value>Could not be checked because {0}. Try a clearer photo, with the receipt date visible.</value>
+  </data>
+  <data name="tarikh tidak dapat dibaca" xml:space="preserve">
+    <value>the date could not be read</value>
+  </data>
+  <data name="dokumen ini bukan resit" xml:space="preserve">
+    <value>this document is not a receipt</value>
+  </data>
+  <data name="Tiada barang dapat dibaca daripada resit ini. Cuba gambar yang menunjukkan senarai barang dengan jelas." xml:space="preserve">
+    <value>No items could be read from this receipt. Try a photo that shows the list of items clearly.</value>
+  </data>
+  <data name="Panduan LHDN bagi tahun {0} belum dimuatkan." xml:space="preserve">
+    <value>The tax guide for {0} has not been loaded yet.</value>
+  </data>
+  <data name="Mungkin layak" xml:space="preserve">
+    <value>May qualify</value>
+  </data>
+  <data name="Dikecualikan" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="Tidak berkaitan" xml:space="preserve">
+    <value>Not relevant</value>
+  </data>
+  <data name="Tidak pasti" xml:space="preserve">
+    <value>Not sure</value>
+  </data>
+  <data name="Muka surat" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Tutup petikan" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="Baca penuh" xml:space="preserve">
+    <value>Read in full</value>
+  </data>
+  <data name="Ini bantuan awal, bukan nasihat cukai. Sahkan syarat dan had dengan panduan rasmi LHDN sebelum menuntut." xml:space="preserve">
+    <value>This is a first check, not tax advice. Confirm the conditions and limits in the official LHDN guide before you claim.</value>
+  </data>
+  <data name="Saiz gambar melebihi 10 MB. Pilih gambar yang lebih kecil." xml:space="preserve">
+    <value>The photo is larger than 10 MB. Choose a smaller one.</value>
+  </data>
+  <data name="Servis AI tidak dapat dihubungi. Jalankan start.bat, kemudian cuba lagi." xml:space="preserve">
+    <value>The AI service could not be reached. Run start.bat, then try again.</value>
+  </data>
+  <data name="AI mengambil masa terlalu lama. Cuba lagi, atau pilih gambar yang lebih kecil." xml:space="preserve">
+    <value>The AI took too long. Try again, or choose a smaller photo.</value>
+  </data>
+  <data name="Fail ini bukan gambar yang sah." xml:space="preserve">
+    <value>This file is not a valid image.</value>
+  </data>
+  <data name="AI tidak dapat membaca gambar sekarang. Cuba lagi." xml:space="preserve">
+    <value>The AI could not read the photo right now. Try again.</value>
+  </data>
+  <data name="AI tidak dapat menyemak cukai sekarang. Cuba lagi." xml:space="preserve">
+    <value>The AI could not check tax relief right now. Try again.</value>
+  </data>
+  <data name="Servis AI gagal memproses gambar." xml:space="preserve">
+    <value>The AI service failed to process the photo.</value>
+  </data>
+</root>

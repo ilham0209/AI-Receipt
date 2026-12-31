@@ -1,8 +1,9 @@
 @page "/not-found"
+@inject IStringLocalizer<Texts> T
 @layout MainLayout
 
-<PageTitle>Halaman tidak dijumpai</PageTitle>
+<PageTitle>@T["Halaman tidak dijumpai"]</PageTitle>
 
-<h1>Halaman tidak dijumpai</h1>
-<p>Alamat ini tiada dalam AI Resit. Semak ejaannya, atau mula semula dengan resit anda.</p>
-<a class="btn btn-primary" href="">Semak resit</a>
+<h1>@T["Halaman tidak dijumpai"]</h1>
+<p>@T["Alamat ini tiada dalam AI Resit. Semak ejaannya, atau mula semula dengan resit anda."]</p>
+<a class="btn btn-primary" href="">@T["Semak resit"]</a>
