@@ -1,7 +1,7 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 @using AiResit.Web.Services
-@inject ResitService Service
+@inject ReceiptService Service
 <PageTitle>AI Resit</PageTitle>
 
 <h1>Muat naik resit</h1>
@@ -107,8 +107,8 @@
     private bool sedangSemak;
     private bool sudahAda;
     private string? ralat;
-    private HasilResit? hasil;
-    private HasilCukai? cukai;
+    private ReceiptResult? hasil;
+    private TaxReliefResult? cukai;
 
     // Gambar disimpan dalam memori supaya butang cukai boleh menghantarnya semula
     private byte[] gambar = [];

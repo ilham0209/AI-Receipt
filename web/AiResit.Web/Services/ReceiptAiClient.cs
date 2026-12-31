@@ -2,18 +2,18 @@ using System.Text.Json;
 
 namespace AiResit.Web.Services;
 
-public class BacaResitClient(HttpClient http)
+public class ReceiptAiClient(HttpClient http)
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
-    public Task<HasilResit> BacaAsync(Stream gambar, string namaFail) =>
-        HantarAsync<HasilResit>("baca", gambar, namaFail);
+    public Task<ReceiptResult> BacaAsync(Stream gambar, string namaFail) =>
+        HantarAsync<ReceiptResult>("baca", gambar, namaFail);
 
-    public Task<HasilCukai> SemakCukaiAsync(Stream gambar, string namaFail) =>
-        HantarAsync<HasilCukai>("cukai", gambar, namaFail);
+    public Task<TaxReliefResult> SemakCukaiAsync(Stream gambar, string namaFail) =>
+        HantarAsync<TaxReliefResult>("cukai", gambar, namaFail);
 
     // Kedua-dua endpoint menerima gambar, jadi cara menghantarnya dikongsi
     private async Task<T> HantarAsync<T>(string alamat, Stream gambar, string namaFail)

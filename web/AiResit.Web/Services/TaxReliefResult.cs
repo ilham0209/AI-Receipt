@@ -1,10 +1,10 @@
 namespace AiResit.Web.Services;
 
 // Bentuk JSON daripada POST /cukai
-public record HasilCukai(int? Tahun, string Masalah, List<ItemCukai> Item);
+public record TaxReliefResult(int? Tahun, string Masalah, List<TaxReliefItem> Item);
 
 // Jawapan bagi satu barang dalam resit
-public record ItemCukai(
+public record TaxReliefItem(
     string Item,
     string Keputusan,
     string Kod,

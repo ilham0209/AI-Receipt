@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddHttpClient<BacaResitClient>(client =>
+builder.Services.AddHttpClient<ReceiptAiClient>(client =>
 {
     client.BaseAddress = new Uri("http://127.0.0.1:8000/");
     client.Timeout = TimeSpan.FromMinutes(5);
@@ -18,7 +18,7 @@ builder.Services.AddHttpClient<BacaResitClient>(client =>
 builder.Services.AddDbContextFactory<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
-builder.Services.AddScoped<ResitService>();
+builder.Services.AddScoped<ReceiptService>();
 
 var app = builder.Build();
 

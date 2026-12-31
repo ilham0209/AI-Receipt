@@ -5,12 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AiResit.Web.Services;
 
-public record KeputusanResit(HasilResit Hasil, bool SudahAda);
+public record KeputusanResit(ReceiptResult Hasil, bool SudahAda);
 
-public class ResitService(IDbContextFactory<AppDbContext> factory, BacaResitClient client)
+public class ReceiptService(IDbContextFactory<AppDbContext> factory, ReceiptAiClient client)
 {
     // Tidak menyentuh database, hanya meneruskan gambar kepada servis AI
-    public Task<HasilCukai> SemakCukaiAsync(byte[] gambar, string namaFail) =>
+    public Task<TaxReliefResult> SemakCukaiAsync(byte[] gambar, string namaFail) =>
         client.SemakCukaiAsync(new MemoryStream(gambar), namaFail);
 
     public async Task<KeputusanResit> ProsesAsync(byte[] gambar, string namaFail)
@@ -22,7 +22,7 @@ public class ResitService(IDbContextFactory<AppDbContext> factory, BacaResitClie
         if (lama is not null)
         {
             return new KeputusanResit(
-                new HasilResit(lama.Status, lama.Jumlah, lama.Tunai, lama.Baki, lama.Kad, lama.Kedai, lama.Tarikh, lama.NoResit),
+                new ReceiptResult(lama.Status, lama.Jumlah, lama.Tunai, lama.Baki, lama.Kad, lama.Kedai, lama.Tarikh, lama.NoResit),
                 true);
         }
 

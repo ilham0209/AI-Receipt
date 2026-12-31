@@ -1,6 +1,6 @@
 namespace AiResit.Web.Services;
 
-public record HasilResit(
+public record ReceiptResult(
     string Status,
     decimal? Jumlah,
     decimal? Tunai,
