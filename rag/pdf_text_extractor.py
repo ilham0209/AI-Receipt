@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-FAIL_PDF = Path(__file__).parent / "dokumen" / "notapenerangan_be2025_1.pdf"
+FAIL_PDF = Path(__file__).parent / "documents" / "notapenerangan_be2025_1.pdf"
 HALAMAN_MULA = 17
 HALAMAN_AKHIR = 33
 

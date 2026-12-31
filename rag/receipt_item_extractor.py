@@ -3,8 +3,8 @@ import re
 
 import ollama
 
-from rag.huraian import MODEL_LLM
-from rag.pengesah import ringkaskan
+from rag.item_describer import MODEL_LLM
+from rag.answer_validator import ringkaskan
 
 PROMPT = """Senaraikan semua barang atau perkhidmatan yang dibeli dalam resit ini.
 Salin nama tepat seperti tertulis, tanpa harga dan tanpa kuantiti.

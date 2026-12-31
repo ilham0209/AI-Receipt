@@ -1,7 +1,7 @@
 # Banding: adakah nama kedai membantu LLM memahami item yang disingkatkan?
-from rag.carian import cari
-from rag.huraian import huraikan
-from rag.kategori import KATEGORI_BIASA, pilih_kategori
+from rag.numpy_search import cari
+from rag.item_describer import huraikan
+from rag.category_classifier import KATEGORI_BIASA, pilih_kategori
 
 # Semua item ini tidak layak, jadi memilih kod G ialah SALAH
 CONTOH = [

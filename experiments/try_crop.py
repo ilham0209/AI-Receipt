@@ -1,8 +1,8 @@
 # EKSPERIMEN: uji belah dua automatik pada lima resit sebenar.
 import cv2
 import ollama
-from pembaca import salin_teks
-from potong import belah_dua
+from receipt_reader import salin_teks
+from image_cropper import belah_dua
 
 # Awal nama fail, dan teks yang patut dijumpai.
 ujian = [
@@ -16,9 +16,9 @@ ujian = [
 markah = 0
 
 for nama, dicari in ujian:
-    # Cari fail dalam folder siap yang bermula dengan nama ini.
+    # Cari fail dalam folder processed yang bermula dengan nama ini.
     from pathlib import Path
-    fail = next(Path("siap").glob(nama + "*"))
+    fail = next(Path("processed").glob(nama + "*"))
 
     teks = ""
     for gambar in belah_dua(cv2.imread(str(fail))):

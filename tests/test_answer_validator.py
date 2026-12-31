@@ -1,5 +1,5 @@
-from rag.pengesah import sahkan
-from rag.petikan import muat_petikan
+from rag.answer_validator import sahkan
+from rag.guide_chunker import muat_petikan
 
 BUKTI_BUKU = "Perbelanjaan bagi pembelian atau langganan buku, jurnal, majalah"
 BUKTI_LUCAH = "TIDAK termasuk bahan bacaan yang terlarang seperti majalah lucah"

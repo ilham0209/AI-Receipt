@@ -1,6 +1,6 @@
 import re
 
-from rag.bina_indeks import muat_indeks
+from rag.index_builder import muat_indeks
 
 # Ambil teks selepas "tidak termasuk", berhenti di titik, koma bertitik atau kurungan
 POLA_KECUALI = re.compile(r"tidak\s+termasuk\s+([^.;()\[\]]{3,150})", re.IGNORECASE)

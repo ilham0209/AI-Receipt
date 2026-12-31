@@ -1,7 +1,7 @@
 # Luruskan gambar, salin tulisannya, kemudian ambil nombor. Belum simpan ke database.
 import time
-from lurus import luruskan
-from pembaca import baca_resit, salin_teks
+from image_straightener import luruskan
+from receipt_reader import baca_resit, salin_teks
 
 for fail in ["resit1.jpg", "resit2.jpg", "resit3.jpg"]:
     fail_lurus = "lurus_" + fail

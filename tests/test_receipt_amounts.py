@@ -1,7 +1,7 @@
 # Uji ketepatan AI guna resit contoh yang kita dah tahu jawapannya.
 # Jalankan setiap kali ubah prompt, schema atau model.
 
-from pembaca import baca_resit
+from receipt_reader import baca_resit
 
 ujian = [
     ("Kedai Ali\nNasi Lemak 8.00\nKena Bayar 8.00\nTunai 10.00\nBaki 2.00",

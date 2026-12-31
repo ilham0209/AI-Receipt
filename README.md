@@ -55,13 +55,13 @@ Splitting the photo in two raised the shop, date and receipt number score from 7
 | Path | Purpose |
 |---|---|
 | `web/AiResit.Web/` | Blazor app: upload page, receipt list and database |
-| `servis.py` | Python service that the Blazor app calls |
-| `pembaca.py` | Prompts and calls to the AI model |
-| `lurus.py`, `potong.py` | Straighten, crop and split the photo |
-| `semakan.py` | Decides the status |
-| `ujian/` | Accuracy tests with known answers |
-| `ai_resit.py`, `simpan.py`, `lihat.py` | Earlier command-line version that uses SQLite |
-| `eksperimen/`, `latihan/` | Experiments and early exercises |
+| `api_service.py` | Python service that the Blazor app calls |
+| `receipt_reader.py` | Prompts and calls to the AI model |
+| `image_straightener.py`, `image_cropper.py` | Straighten, crop and split the photo |
+| `receipt_validator.py` | Decides the status |
+| `tests/` | Accuracy tests with known answers |
+| `legacy/` | Earlier command-line version that uses SQLite |
+| `experiments/`, `exercises/` | Experiments and early exercises |
 
 ## Getting started
 
@@ -80,9 +80,9 @@ Then open the `http://localhost` address shown in the web app window. The model 
 To run the accuracy tests:
 
 ```
-python -m ujian.uji
-python -m ujian.uji_jenis
-python -m ujian.uji_butiran
+python -m tests.test_receipt_amounts
+python -m tests.test_document_type
+python -m tests.test_receipt_details
 ```
 
 ## Known limitations

@@ -1,8 +1,8 @@
 import json
 import ollama
-from rag.carian import cari_item
-from rag.huraian import MODEL_LLM
-from rag.pengesah import sahkan
+from rag.numpy_search import cari_item
+from rag.item_describer import MODEL_LLM
+from rag.answer_validator import sahkan
 
 PROMPT = """Tentukan sama ada satu item resit mungkin layak pelepasan cukai.
 Guna PETIKAN di bawah sahaja. Jangan guna pengetahuan lain.

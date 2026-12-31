@@ -1,7 +1,7 @@
-from rag.huraian import huraikan
-from rag.kategori import KATEGORI_BIASA, pilih_kategori
-from rag.pengecualian import cari_pengecualian
-from rag.qdrant_indeks import ambil_semua, cari_qdrant
+from rag.item_describer import huraikan
+from rag.category_classifier import KATEGORI_BIASA, pilih_kategori
+from rag.exclusion_checker import cari_pengecualian
+from rag.qdrant_store import ambil_semua, cari_qdrant
 
 
 # Bina jawapan supaya semua medan sentiasa ada

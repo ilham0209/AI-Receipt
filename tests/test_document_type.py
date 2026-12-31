@@ -1,5 +1,5 @@
 # Uji sama ada AI boleh bezakan resit dengan dokumen lain.
-from pembaca import ialah_resit
+from receipt_reader import ialah_resit
 
 ujian = [
     ("Kedai Ali\nNasi Lemak 8.00\nJumlah 8.00\nTunai 10.00\nBaki 2.00", True),

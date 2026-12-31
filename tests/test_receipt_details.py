@@ -1,5 +1,5 @@
 # Uji ketepatan AI membaca nama kedai, tarikh dan nombor resit.
-from pembaca import baca_butiran
+from receipt_reader import baca_butiran
 
 ujian = [
     ("WARUNG PAK CONTOH\nTarikh 23/12/2026\nNo Resit A0001\nJUMLAH 10.50",

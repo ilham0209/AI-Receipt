@@ -1,5 +1,5 @@
 # Simpan resit ke database resit.db dan tolak resit pendua.
-# Fail ini tidak dijalankan sendiri. ai_resit.py yang panggil.
+# Fail ini tidak dijalankan sendiri. legacy/cli_receipts.py yang panggil.
 
 import sqlite3
 import hashlib

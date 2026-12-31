@@ -5,7 +5,7 @@ import json
 import ollama
 import re
 import cv2
-from potong import belah_dua
+from image_cropper import belah_dua
 
 nombor = {"type": ["number", "null"]}
 

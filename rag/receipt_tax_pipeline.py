@@ -2,10 +2,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-from lurus import luruskan
-from pembaca import baca_butiran, salin_resit
-from rag.cukai import semak_cukai
-from rag.item_resit import ambil_item, ambil_tahun
+from image_straightener import luruskan
+from receipt_reader import baca_butiran, salin_resit
+from rag.tax_relief_checker import semak_cukai
+from rag.receipt_item_extractor import ambil_item, ambil_tahun
 
 
 # Baca gambar resit menjadi teks, guna kod Fasa 1 tanpa mengubahnya
@@ -36,7 +36,7 @@ def semak_resit(teks, tahun=None):
     return {"tahun": tahun, "masalah": "", "item": hasil}
 
 
-# Guna: python -m rag.semak_resit <gambar> [tahun simulasi]
+# Guna: python -m rag.receipt_tax_pipeline <gambar> [tahun simulasi]
 if __name__ == "__main__":
     simulasi = int(sys.argv[2]) if len(sys.argv) > 2 else None
     teks = baca_teks(sys.argv[1])

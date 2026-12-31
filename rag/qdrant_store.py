@@ -3,9 +3,9 @@ from functools import cache
 
 from qdrant_client import QdrantClient, models
 
-from rag.bina_indeks import FOLDER_INDEKS, muat_indeks
-from rag.carian import ada_anak
-from rag.vektor import tukar_vektor
+from rag.index_builder import FOLDER_INDEKS, muat_indeks
+from rag.numpy_search import ada_anak
+from rag.embedding_client import tukar_vektor
 
 # Koleksi dalam Qdrant sama seperti table dalam SQL
 KOLEKSI = "panduan"
@@ -58,7 +58,7 @@ def ambil_semua(tahun):
     return [point.payload for point in points]
 
 
-# Cari seperti rag.carian.cari, tetapi kerja penapisan dan susunan dibuat oleh Qdrant
+# Cari seperti rag.numpy_search.cari, tetapi kerja penapisan dan susunan dibuat oleh Qdrant
 def cari_qdrant(soalan, tahun, k=3):
     respons = buka().query_points(
         KOLEKSI,

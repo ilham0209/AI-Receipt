@@ -1,5 +1,5 @@
 # Kesan sudut senget gambar resit dan luruskan secara automatik.
-# Fail ini tidak dijalankan sendiri. gambar.py yang panggil.
+# Fail ini tidak dijalankan sendiri. image_basics.py yang panggil.
 import cv2
 import numpy as np
 

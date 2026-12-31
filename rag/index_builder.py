@@ -3,11 +3,11 @@ from pathlib import Path
 
 import numpy as np
 
-from rag.petikan import muat_petikan
-from rag.vektor import tukar_vektor
+from rag.guide_chunker import muat_petikan
+from rag.embedding_client import tukar_vektor
 
 # Tempat simpan hasil, supaya vektor tidak perlu dikira setiap kali
-FOLDER_INDEKS = Path(__file__).parent / "indeks"
+FOLDER_INDEKS = Path(__file__).parent / "index"
 FAIL_VEKTOR = FOLDER_INDEKS / "vektor.npy"
 FAIL_PETIKAN = FOLDER_INDEKS / "petikan.json"
 

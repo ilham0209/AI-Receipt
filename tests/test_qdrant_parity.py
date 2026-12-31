@@ -1,6 +1,6 @@
 # Uji: Qdrant mesti memberi petikan dan skor yang sama seperti versi numpy
-from rag.carian import cari
-from rag.qdrant_indeks import buka, cari_qdrant
+from rag.numpy_search import cari
+from rag.qdrant_store import buka, cari_qdrant
 
 SOALAN = [
     ("Buku latihan matematik (buku pelajaran)", 2025),

@@ -1,6 +1,6 @@
-from rag.bina_indeks import muat_indeks
-from rag.huraian import huraikan
-from rag.vektor import kehampiran, tukar_vektor
+from rag.index_builder import muat_indeks
+from rag.item_describer import huraikan
+from rag.embedding_client import kehampiran, tukar_vektor
 
 # G7 ialah induk jika wujud kod seperti "G7(i)"
 def ada_anak(kod, semua):

@@ -1,6 +1,6 @@
 # Uji senarai item dan tahun. Semua resit di sini rekaan.
-from rag.item_resit import ambil_item, ambil_tahun
-from rag.pengesah import ringkaskan
+from rag.receipt_item_extractor import ambil_item, ambil_tahun
+from rag.answer_validator import ringkaskan
 
 RESIT = [
     ("""KEDAI BUKU REKAAN

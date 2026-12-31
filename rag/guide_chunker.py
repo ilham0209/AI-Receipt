@@ -1,6 +1,6 @@
 import re
 
-from rag.ambil_teks import FAIL_PDF, ambil_pelepasan, baca_halaman
+from rag.pdf_text_extractor import FAIL_PDF, ambil_pelepasan, baca_halaman
 
 # Calon: baris yang bermula dengan G dan nombor, contoh "G9" atau "G5(iii)]"
 POLA_CALON = re.compile(r"^G\d+")

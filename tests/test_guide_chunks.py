@@ -1,4 +1,4 @@
-from rag.petikan import muat_petikan
+from rag.guide_chunker import muat_petikan
 
 # (kod petikan, teks yang mesti ada di dalamnya)
 KES = [

@@ -2,8 +2,8 @@
 import sys
 
 # BARU: import kedua-dua versi
-from rag.cukai import semak_cukai
-from rag.jawab import jawab
+from rag.tax_relief_checker import semak_cukai
+from rag.legacy_answerer import jawab
 
 # BARU: pilih fungsi yang hendak diuji. Tanpa "lama", guna versi baru
 fungsi_jawab = jawab if "lama" in sys.argv else semak_cukai

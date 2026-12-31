@@ -1,5 +1,7 @@
-masuk/
-siap/
+inbox/
+processed/
+rag/documents/*.pdf
+rag/index/
 *.db
 *.jpg
 *.jpeg
@@ -13,7 +15,5 @@ obj/
 .vs/
 !web/**/wwwroot/**/*.png
 !docs/*.png
-rag/dokumen/*.pdf
-rag/indeks/
 CLAUDE.md
 UiSkill.md

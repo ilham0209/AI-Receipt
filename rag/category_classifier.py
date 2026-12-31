@@ -2,8 +2,8 @@ import json
 
 import ollama
 
-from rag.carian import cari
-from rag.huraian import MODEL_LLM, huraikan
+from rag.numpy_search import cari
+from rag.item_describer import MODEL_LLM, huraikan
 
 # Perbelanjaan biasa yang bukan pelepasan cukai, supaya LLM ada pilihan yang jelas
 KATEGORI_BIASA = {
@@ -48,7 +48,7 @@ def pilih_kategori(soalan, hasil):
     return json.loads(respons["message"]["content"])["kategori"]
 
 
-# Ukur pilihan kategori sahaja, belum masuk ke dalam jawab.py
+# Ukur pilihan kategori sahaja, belum masuk ke dalam legacy_answerer.py
 if __name__ == "__main__":
     # BIASA = mana-mana kategori biasa diterima
     contoh = [

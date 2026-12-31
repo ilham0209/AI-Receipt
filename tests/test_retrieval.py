@@ -1,6 +1,6 @@
 import sys
 
-from rag.carian import cari, cari_item
+from rag.numpy_search import cari, cari_item
 
 # Tambah "huraian" pada arahan untuk mengukur versi query rewriting
 fungsi_cari = cari_item if "huraian" in sys.argv else cari

@@ -8,10 +8,10 @@ import cv2
 import ollama
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 
-from lurus import luruskan
-from pembaca import baca_butiran, baca_resit, ialah_resit, salin_resit
-from rag.semak_resit import semak_resit
-from semakan import semak
+from image_straightener import luruskan
+from receipt_reader import baca_butiran, baca_resit, ialah_resit, salin_resit
+from rag.receipt_tax_pipeline import semak_resit
+from receipt_validator import semak
 
 app = FastAPI(title="AI Resit")
 

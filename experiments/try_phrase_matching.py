@@ -2,11 +2,11 @@ import json
 
 import ollama
 
-from rag.carian import cari
-from rag.huraian import MODEL_LLM, huraikan
-from rag.jawab import susun_petikan
-from rag.pengesah import ringkaskan
-from rag.vektor import kehampiran, tukar_vektor
+from rag.numpy_search import cari
+from rag.item_describer import MODEL_LLM, huraikan
+from rag.legacy_answerer import susun_petikan
+from rag.answer_validator import ringkaskan
+from rag.embedding_client import kehampiran, tukar_vektor
 
 # Contoh dalam prompt sengaja tidak diambil daripada soalan ujian
 PROMPT = """Cari perkataan dalam PETIKAN yang menamakan jenis ITEM ini.

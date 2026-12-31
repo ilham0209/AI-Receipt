@@ -1,17 +1,17 @@
-# PROGRAM UTAMA: proses semua gambar resit dalam folder "masuk".
+# PROGRAM UTAMA: proses semua gambar resit dalam folder "inbox".
 # Luruskan, baca guna AI, semak kiraan, kemudian simpan ke database.
 from pathlib import Path
-from semakan import semak
+from receipt_validator import semak
 
 import ollama
 
-from lurus import luruskan
-from pembaca import baca_butiran, baca_resit, ialah_resit, salin_resit
-from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
+from image_straightener import luruskan
+from receipt_reader import baca_butiran, baca_resit, ialah_resit, salin_resit
+from legacy.sqlite_store import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
 
-Path("siap").mkdir(exist_ok=True)
+Path("processed").mkdir(exist_ok=True)
 
-for fail in sorted(Path("masuk").iterdir()):
+for fail in sorted(Path("inbox").iterdir()):
     if fail.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
         continue
 
@@ -22,7 +22,7 @@ for fail in sorted(Path("masuk").iterdir()):
         continue
 
     # Luruskan dan baca tulisan.
-    fail_lurus = "siap/" + fail.name
+    fail_lurus = "processed/" + fail.name
     luruskan(str(fail), fail_lurus)
     try:
         teks = salin_resit(fail_lurus)
