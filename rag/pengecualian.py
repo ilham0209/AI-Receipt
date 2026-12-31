@@ -17,18 +17,6 @@ def kemaskan(teks):
     return " ".join(teks.lower().split())
 
 # Senaraikan semua benda yang dikecualikan, bersama petikan asalnya
-# def senarai_pengecualian(semua):
-#     hasil = []
-#     for p in semua:
-#         # Cantumkan baris terputus dahulu
-#         teks = " ".join(p["teks"].split())
-#         for klausa in POLA_KECUALI.findall(teks):
-#             for frasa in POLA_PEMISAH.split(klausa.lower()):
-#                 if frasa.strip():
-#                     hasil.append((frasa.strip(), p))
-#     return hasil
-
-# Senaraikan semua benda yang dikecualikan, bersama petikan asalnya
 def senarai_pengecualian(semua):
     hasil = []
     for p in semua:

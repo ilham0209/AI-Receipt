@@ -15,3 +15,5 @@ obj/
 !docs/*.png
 rag/dokumen/*.pdf
 rag/indeks/
+CLAUDE.md
+UiSkill.md

@@ -53,7 +53,6 @@ def baca_resit(teks):
 
 #untuk baca gambar resit dan ambil jumlah bayaran, tunai, baki dan bayaran kad. Kalau tiada, guna null.
 def baca_gambar(fail):
-    # prompt = "Ambil jumlah bayaran, tunai, baki dan bayaran kad daripada gambar resit ini. Jangan kira sendiri. Kalau tiada, guna null."
     prompt = """Baca gambar resit ini dan ambil nombor berikut:
     - jumlah: harga akhir yang perlu dibayar, contohnya Jumlah, Grand Total atau Amount Due. Bukan Subtotal dan bukan duit yang pelanggan hulur.
     - tunai: duit tunai yang pelanggan hulur, contohnya Tunai atau Cash.

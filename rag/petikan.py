@@ -31,13 +31,6 @@ KOD_TAMAT = "G23"
 
 
 # Tentukan sama ada satu baris ialah tajuk item, sebutan sahaja, atau bukan calon
-# def jenis_baris(baris):
-#     if not POLA_CALON.match(baris):
-#         return None
-#     if POLA_TAJUK.match(baris):
-#         return "TAJUK"
-#     return "SEBUTAN"
-
 def jenis_baris(baris, sebelum):
     if not POLA_CALON.match(baris):
         return None
@@ -130,65 +123,6 @@ def muat_petikan():
     halaman = ambil_pelepasan(baca_halaman(FAIL_PDF))
     return tambah_konteks(potong(halaman))
 
-
-# Papar semua calon supaya peraturan boleh disemak dengan mata
-# if __name__ == "__main__":
-#     kiraan = {"TAJUK": 0, "SEBUTAN": 0}
-
-#     for h in ambil_pelepasan(baca_halaman(FAIL_PDF)):
-#         for baris in h["teks"].splitlines():
-#             baris = baris.strip()
-#             jenis = jenis_baris(baris)
-#             # Langkau baris biasa
-#             if jenis is None:
-#                 continue
-#             kiraan[jenis] += 1
-#             print(h["halaman_pdf"], "|", jenis, "|", baris[:70])
-
-#     print("\nJumlah:", kiraan)
-
-# if __name__ == "__main__":
-#     kiraan = {"TAJUK": 0, "SEBUTAN": 0}
-
-#     for h in ambil_pelepasan(baca_halaman(FAIL_PDF)):
-#         # Buang ruang di tepi dan baris kosong
-#         semua_baris = [b.strip() for b in h["teks"].splitlines() if b.strip()]
-
-#         for i, baris in enumerate(semua_baris):
-#             sebelum = semua_baris[i - 1] if i > 0 else ""
-#             jenis = jenis_baris(baris, sebelum)
-#             # Langkau baris biasa
-#             if jenis is None:
-#                 continue
-#             kiraan[jenis] += 1
-#             print(h["halaman_pdf"], "|", jenis, "|", baris[:70])
-
-#             # Untuk kod sahaja, papar baris atas dan bawah sebagai bukti
-#             if POLA_KOD_SAHAJA.match(baris):
-#                 selepas = semua_baris[i + 1] if i + 1 < len(semua_baris) else ""
-#                 print("      atas :", sebelum[:60])
-#                 print("      bawah:", selepas[:60])
-
-#     print("\nJumlah:", kiraan)
-
-# if __name__ == "__main__":
-#     semua = potong(ambil_pelepasan(baca_halaman(FAIL_PDF)))
-
-#     for p in semua:
-#         print(p["kod"], "| ms", p["muka_mula"], "-", p["muka_akhir"], "|", len(p["teks"]), "huruf")
-#     print("\nJumlah petikan:", len(semua))
-
-#     # Semak: adakah setiap petikan G9 membawa had RM2,500?
-#     print("\n===== HAD G9 =====")
-#     for p in semua:
-#         if p["kod"].startswith("G9"):
-#             print(p["kod"], "|", "RM2,500" in p["teks"])
-
-#     # Papar satu petikan penuh yang tajuknya di baris bawah kod
-#     print("\n===== PETIKAN G12 =====")
-#     for p in semua:
-#         if p["kod"] == "G12":
-#             print(p["teks"])
 
 if __name__ == "__main__":
     semua = muat_petikan()

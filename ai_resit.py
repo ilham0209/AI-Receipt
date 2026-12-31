@@ -11,27 +11,6 @@ from simpan import cap_jari, pernah_diproses, simpan_resit, tanda_diproses
 
 Path("siap").mkdir(exist_ok=True)
 
-# for fail in sorted(Path("masuk").iterdir()):
-#     if fail.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
-#         continue
-#     fail_lurus = "siap/" + fail.name
-#     luruskan(str(fail), fail_lurus)
-
-#     teks = salin_teks(fail_lurus)
-
-#     if not ialah_resit(teks):
-#         print(fail.name, "| DITOLAK, bukan resit")
-#         Path(fail_lurus).unlink()
-#         continue
-
-#     data = baca_resit(teks)
-#     status = semak(data, teks)
-
-#     if simpan_resit(teks, data, status):
-#         print(fail.name, "| disimpan |", status, "|", data)
-#     else:
-#         print(fail.name, "| sudah ada, tidak disimpan")
-
 for fail in sorted(Path("masuk").iterdir()):
     if fail.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
         continue

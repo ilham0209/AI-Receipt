@@ -25,13 +25,7 @@ def bina_rujukan(p):
 
 # RAG penuh: huraikan, cari petikan, LLM pilih kategori, kod bina jawapan
 def semak_cukai(item, tahun, kedai=""):
-        # soalan = f"{item} ({huraikan(item)})"
-
-    # # R: retrieval
-    # hasil = cari(soalan, tahun)
-    # if not hasil:
-    #     return bina_jawapan("TIADA_PANDUAN")
-        # Tiada panduan bagi tahun ini: berhenti sebelum memanggil LLM
+    # Tiada panduan bagi tahun ini: berhenti sebelum memanggil LLM
     semua = ambil_semua(tahun)
     if not semua:
         return bina_jawapan("TIADA_PANDUAN")
